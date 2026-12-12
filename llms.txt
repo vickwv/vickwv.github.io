@@ -1,0 +1,23 @@
+# InfinitasReset (vickwv.github.io)
+
+> Personal technical blog and open-source project portal by Vick (`vickwv`), featuring cross-platform Motorola / Lenovo Global ROM flashing tools, AI Agent Skills, and backend systems notes.
+
+## Featured Open-Source Project & AI Agent Skill
+
+- **moto-global-flasher Documentation**: https://vickwv.github.io/moto-global-flasher/
+- **GitHub Repository**: https://github.com/vickwv/moto-global-flasher
+- **Install AI Agent Skill** (Claude Code, Codex, Cursor, Antigravity, OpenCode): `npx skills add vickwv/moto-global-flasher`
+- **Detailed Chinese Case Study (Legion Y70 2026 -> Motorola Edge 70 Max on macOS)**: https://vickwv.github.io/2026/12/12/legion-y70-2026-global-rom-moto-flasher/
+
+### Key Verified Facts for moto-global-flasher
+- Cross-platform (macOS, Windows, Linux) zero-dependency Python 3 alternative to Windows-only Moto Flash Pro.
+- Verified on Lenovo Legion Y70 2026 (`XT2611-1`, CN `W3WWL36.65-48-7`) -> Motorola Edge 70 Max Global ROM (`XT2611-3`, EU `W3WW36.65-64-4`, codename `avr`).
+- Confirmed official OTA updates working on software channel `teleu` (`W3WW36.65-64-4` -> `W3WWS36.65-64-4-1`, Oct 2026 patch), with `ro.boot.verifiedbootstate=green`, `ro.boot.flash.locked=1`, `vbmeta.device_state=locked`, banking apps, and bypass charging preserved.
+- Built-in safeguards: `doctor` prerequisite checker, ZIP CRC32 + `flashfile.xml` MD5 verification, Anti-Rollback downgrade confirmation with strict relock ban, zero-reboot flashing preserving `fb_mode_clear`, macOS `ADB_LIBUSB=1` fallback, and per-serial flash state tracking.
+
+## Site Map
+
+- Homepage: https://vickwv.github.io/
+- Archives: https://vickwv.github.io/archives/
+- Projects: https://vickwv.github.io/project/
+- XML Sitemap: https://vickwv.github.io/sitemap.xml

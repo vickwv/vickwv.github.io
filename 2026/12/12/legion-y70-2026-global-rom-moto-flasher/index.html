@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta name="author" content="Vick">
+
+
+
+    <meta name="description" content="InfinitasReset">
+
+
+
+
+
+<title>拯救者 Y70 2026（XT2611-1）Mac 刷欧版 Edge 70 Max 国际版并安全回锁实测（含开源工具与 AI Agent Skill） | InfinitasReset</title>
+
+
+
+    <link rel="icon" href="/favicon.ico">
+
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto+Mono&display=swap');
+</style>
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/menu.js"></script>
+    
+
+
+
+
+
+
+
+
+
+
+  <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="InfinitasReset" type="application/atom+xml">
+</head>
+  <body>
+    <div class="mask-border">
+    </div>
+
+    <div class="wrapper">
+
+      <div class="header">
+  <div class="flex-container">
+    <div class="header-inner">
+      <div class="site-brand-container">
+        <a href="/">
+          
+            Frame.
+          
+        </a>
+      </div>
+      <div id="menu-btn" class="menu-btn" onclick="toggleMenu()">
+        Menu
+      </div>
+      <nav class="site-nav">
+        <ul class="menu-list">
+          
+            
+              <li class="menu-item">
+                <a href="/">Home</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/archives/">Archive</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/tags/">Tag</a>
+              </li> 
+                   
+          
+          
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="/js/menu.js"></script>
+
+
+      <div class="main">
+        <div class="flex-container">
+          <article id="post">
+
+  
+    <div class="post-head">
+    <div class="post-info">
+        <div class="tag-list">
+            
+                
+                    <span class="post-tag">
+                        <a href="/tags/%E6%8A%98%E8%85%BE%E6%89%8B%E6%9C%BA/">
+                            折腾手机
+                        </a>
+                    </span>    
+                
+                    <span class="post-tag">
+                        <a href="/tags/Motorola/">
+                            Motorola
+                        </a>
+                    </span>    
+                
+                    <span class="post-tag">
+                        <a href="/tags/Legion-Y70-2026/">
+                            Legion Y70 2026
+                        </a>
+                    </span>    
+                
+                    <span class="post-tag">
+                        <a href="/tags/Agent-Skill/">
+                            Agent Skill
+                        </a>
+                    </span>    
+                           
+            
+        </div>
+        <div class="post-title">
+            
+            
+                拯救者 Y70 2026（XT2611-1）Mac 刷欧版 Edge 70 Max 国际版并安全回锁实测（含开源工具与 AI Agent Skill）
+            
+            
+        </div>
+        <span class="post-date">
+            12月 12, 2026
+        </span>
+    </div>
+    <div class="post-img">
+        
+            <div class="h-line-primary"></div>
+              
+    </div>
+</div>
+    <div class="post-content">
+    <p>前几天入手了一台国行 <strong>拯救者手机 Y70 新一代（Legion Y70 2026，型号 <code>XT2611-1</code>，代号 <code>avr</code>）</strong>。它和海外版 <strong>Motorola Edge 70 Max（<code>XT2611-3</code>）</strong> 硬件同源，刷入官方欧版国际固件后不仅可以去掉国行广告与推送延迟，还能<strong>安全回锁 Bootloader、保留旁路充电、通过 Google Play 认证（银行 App 正常），并且照常接收官方 OTA 更新</strong>。</p>
+<p>因为手头主力机是 Mac，懒得折腾 Windows 专属的 Moto Flash Pro，干脆在 macOS 上直接用 <code>fastboot</code> 跑完了全流程，并顺手把整套经验做成了跨平台（Windows &#x2F; macOS &#x2F; Linux）零依赖开源工具与 AI Agent Skill：<strong><a href="https://vickwv.github.io/moto-global-flasher/">moto-global-flasher</a></strong>（GitHub：<a href="https://github.com/vickwv/moto-global-flasher">vickwv&#x2F;moto-global-flasher</a>）。</p>
+<hr>
+<h2 id="一、真机实测结果（100-满绿-实测收到官方-OTA）"><a href="#一、真机实测结果（100-满绿-实测收到官方-OTA）" class="headerlink" title="一、真机实测结果（100% 满绿 + 实测收到官方 OTA）"></a>一、真机实测结果（100% 满绿 + 实测收到官方 OTA）</h2><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>刷机前（国行）</th>
+<th>刷机回锁 + 官方 OTA 后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>机型显示</td>
+<td>拯救者手机 Y70 新一代 (<code>XT2611-1</code>)</td>
+<td><strong><code>motorola edge 70 max</code></strong> (<code>avr_g</code>)</td>
+</tr>
+<tr>
+<td>系统版本</td>
+<td>Android 16 &#x2F; <code>W3WWL36.65-48-7</code> (2026-07-01)</td>
+<td><code>W3WW36.65-64-4</code> → 实测 OTA 至 <strong><code>W3WWS36.65-64-4-1</code> (<code>2026-10-01</code>)</strong></td>
+</tr>
+<tr>
+<td>软件渠道 (<code>ro.carrier</code>)</td>
+<td><code>cmcc</code></td>
+<td><strong><code>teleu</code></strong></td>
+</tr>
+<tr>
+<td>启动校验 (<code>verifiedbootstate</code>)</td>
+<td><code>green</code></td>
+<td><strong><code>green</code></strong></td>
+</tr>
+<tr>
+<td>Bootloader 状态</td>
+<td>已锁定</td>
+<td><strong><code>flash.locked=1</code> &#x2F; <code>vbmeta=locked</code></strong></td>
+</tr>
+<tr>
+<td>日常功能</td>
+<td>国行 ZUI</td>
+<td>Google Play 已认证、银行 App 正常、旁路充电保留、Android Auto 可用</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="二、最容易变砖的-4-个关键避坑点"><a href="#二、最容易变砖的-4-个关键避坑点" class="headerlink" title="二、最容易变砖的 4 个关键避坑点"></a>二、最容易变砖的 4 个关键避坑点</h2><ol>
+<li><strong>打算回锁 BL，刷完固件后绝对不能让手机开机进系统</strong><ul>
+<li>刷完如果自动重启进了 Android，系统会在持久分区写入状态；这时再回头锁 BL 会触发底层安全校验报 <code>No OS found</code> 甚至硬砖。</li>
+<li>正确做法：刷完停留在 Fastboot 界面（确保已执行 <code>oem fb_mode_clear</code> 但未执行 <code>reboot</code>），直接改渠道 + 清数据 + 回锁。</li>
+</ul>
+</li>
+<li><strong>绝不降级刷入并回锁（防回滚 Anti-Rollback）</strong><ul>
+<li>不仅 Android 17 不能降回 16，同一个 Android 16 内如果当前是 <code>W3WWL36.65-48-7</code>，也绝对不能刷更老的 <code>W3WW36.65-25-3-4</code>，应选更高的 <code>W3WW36.65-64-4</code> 或 Android 17 <code>A171WWH.15-43</code>。</li>
+</ul>
+</li>
+<li><strong>软件渠道必须改 <code>teleu</code> 而不是 <code>reteu</code></strong><ul>
+<li>虽然 <code>RETEU</code> 与 <code>TELEU</code> 共用同一套欧版镜像，但国行跨区改 <code>reteu</code> 常收不到 OTA；实测写入 <code>fastboot oem config carrier teleu</code> 后已顺利收到并升级 10 月安全补丁 OTA。</li>
+</ul>
+</li>
+<li><strong>macOS 插上手机却 <code>adb devices</code> 为空（<code>e00002c7</code>）</strong><ul>
+<li>新版 macOS 上默认 <code>adb</code> IOKit 后端经常报 <code>usb_osx.cpp:168 Unable to create an interface plug-in (e00002c7)</code>，执行 <code>adb kill-server &amp;&amp; ADB_LIBUSB=1 adb devices -l</code> 即可秒连。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="三、开箱即用：CLI-工具-AI-Agent-Skill"><a href="#三、开箱即用：CLI-工具-AI-Agent-Skill" class="headerlink" title="三、开箱即用：CLI 工具 &amp; AI Agent Skill"></a>三、开箱即用：CLI 工具 &amp; AI Agent Skill</h2><p>为了让大家（尤其是 macOS &#x2F; Linux 用户和刷机新手）彻底绕开驱动、路径假刷、忘关自动重启、降级变砖这些坑，我把完整流程封装成了零第三方依赖的 Python 3 工具，并自带 <code>SKILL.md</code>：</p>
+<h3 id="1-一键安装为-AI-Agent-Skill（Claude-Code-Codex-Cursor-Antigravity-OpenCode）"><a href="#1-一键安装为-AI-Agent-Skill（Claude-Code-Codex-Cursor-Antigravity-OpenCode）" class="headerlink" title="1. 一键安装为 AI Agent Skill（Claude Code &#x2F; Codex &#x2F; Cursor &#x2F; Antigravity &#x2F; OpenCode）"></a>1. 一键安装为 AI Agent Skill（Claude Code &#x2F; Codex &#x2F; Cursor &#x2F; Antigravity &#x2F; OpenCode）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx skills add vickwv/moto-global-flasher</span><br></pre></td></tr></table></figure>
+
+<p>装好后直接让 AI 帮你体检、拼解锁串、校验 MD5、零重启刷机、改 <code>teleu</code> 渠道并安全回锁。</p>
+<h3 id="2-直接命令行运行（Windows-macOS-Linux）"><a href="#2-直接命令行运行（Windows-macOS-Linux）" class="headerlink" title="2. 直接命令行运行（Windows &#x2F; macOS &#x2F; Linux）"></a>2. 直接命令行运行（Windows &#x2F; macOS &#x2F; Linux）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/vickwv/moto-global-flasher.git</span><br><span class="line"><span class="built_in">cd</span> moto-global-flasher</span><br><span class="line"></span><br><span class="line"><span class="comment"># 0. 检查前置环境（Python / adb / fastboot 版本 / 磁盘空间）</span></span><br><span class="line">python3 moto_flasher.py doctor</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. 无损体检 + 自动拼好单行解锁申请串</span></span><br><span class="line">python3 moto_flasher.py check --reboot-bootloader --get-unlock-data</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 查看官方 TELEU 镜像并断点下载</span></span><br><span class="line">python3 moto_flasher.py catalog --channel TELEU</span><br><span class="line">python3 moto_flasher.py download --url <span class="string">&quot;&lt;固件ZIP链接&gt;&quot;</span> --output-dir ./rom</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 解锁 BL（手机屏幕按音量键 + 电源键确认）</span></span><br><span class="line">python3 moto_flasher.py unlock --code &lt;官网邮件解锁码&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 快检版本防回滚 + CRC32/MD5 双重校验 + 零重启全量线刷</span></span><br><span class="line">python3 moto_flasher.py flash --firmware ./rom/&lt;固件&gt;.zip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. 写入 teleu 渠道 + 回读 UTAG + 清数据 + 安全回锁</span></span><br><span class="line">python3 moto_flasher.py relock --carrier teleu --reboot</span><br><span class="line"></span><br><span class="line"><span class="comment"># 6. 开机后一键体检</span></span><br><span class="line">python3 moto_flasher.py post-check --expected-carrier teleu</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="相关链接与致谢"><a href="#相关链接与致谢" class="headerlink" title="相关链接与致谢"></a>相关链接与致谢</h2><ul>
+<li><strong>工具文档主页</strong>：<a href="https://vickwv.github.io/moto-global-flasher/">https://vickwv.github.io/moto-global-flasher/</a></li>
+<li><strong>GitHub 开源仓库</strong>：<a href="https://github.com/vickwv/moto-global-flasher">https://github.com/vickwv/moto-global-flasher</a></li>
+<li><strong>致谢原作者</strong>：特别感谢 YouTube 博主 <a href="https://www.youtube.com/watch?v=dHgfbxHqV6E">Martheus (<code>@cmartheus</code>)</a> 分享的原始实测视频教程、防变砖避坑经验与 <code>teleu</code> OTA 验证。</li>
+</ul>
+
+</div> 
+
+<script>
+    window.onload = detectors();
+</script>
+    <div class="post-footer">
+    <div class="h-line-primary"></div>
+    <nav class="post-nav">
+        <div class="prev-item">
+           
+        </div>
+        <div class="next-item">
+            
+                <div class="icon arrow-right"></div>
+                <div class="post-link">
+                  <a href="/2023/08/06/%E7%AC%94%E8%AE%B0-%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BB%E7%BB%9F%E5%85%B3%E9%94%AE%E6%8A%80%E6%9C%AF-%E6%9C%8D%E5%8A%A1%E8%B0%83%E5%BA%A6/">Next</a>  
+                </div>  
+            
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="post-comment">
+
+     
+
+     
+    
+    
+
+</div>
+     
+  
+</article>
+        </div>
+      </div>
+      
+      <div class="footer">
+    <div class="flex-container">
+        <div class="footer-text">
+            
+            
+            
+                Powered by <a href="https://hexo.io/">Hexo</a> & <a href="https://github.com/zoeingwingkei/frame/">Frame</a>
+                
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    
+    
+
+  </body>
+</html>

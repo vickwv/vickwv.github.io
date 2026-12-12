@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>moto-global-flasher — Flash Motorola &amp; Lenovo Global ROM on macOS, Windows &amp; Linux + Safe Bootloader Relock</title>
+  <meta name="description" content="Free, zero-dependency cross-platform (macOS, Windows, Linux) Moto Flash Pro alternative and AI Agent Skill. Flash official Motorola &amp; Lenovo Global ROM (verified on Legion Y70 2026 XT2611-1 to Motorola Edge 70 Max XT2611-3), configure teleu OTA, enforce Anti-Rollback protection, and safely relock bootloader." />
+  <meta name="keywords" content="moto-global-flasher, Legion Y70 2026 Global ROM, Motorola Edge 70 Max XT2611-3, XT2611-1, avr, Moto Flash Pro macOS Linux alternative, fastboot flashfile.xml, teleu OTA, reteu no OTA, relock bootloader, Anti-Rollback, Agent Skill, Claude Code Skill, 拯救者 Y70 2026 刷国际版, 摩托罗拉 回锁 BL" />
+  <meta name="author" content="Vick (vickwv)" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://vickwv.github.io/moto-global-flasher/" />
+  <link rel="icon" href="/favicon.ico" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="moto-global-flasher" />
+  <meta property="og:title" content="moto-global-flasher — Cross-Platform Motorola/Lenovo Global ROM Flasher &amp; AI Agent Skill" />
+  <meta property="og:description" content="Flash official Global ROM on macOS, Windows &amp; Linux without Moto Flash Pro. Verified on Legion Y70 2026 -> Edge 70 Max (avr) with teleu OTA, Anti-Rollback guard, and safe bootloader relock." />
+  <meta property="og:url" content="https://vickwv.github.io/moto-global-flasher/" />
+  <meta property="og:image" content="https://vickwv.github.io/moto-global-flasher/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="moto-global-flasher — Cross-Platform Motorola/Lenovo Global ROM Flasher &amp; AI Skill" />
+  <meta name="twitter:description" content="Zero-dependency CLI &amp; AI Agent Skill (npx skills add vickwv/moto-global-flasher) for macOS, Windows &amp; Linux. Verified on Legion Y70 2026 -> Edge 70 Max with teleu OTA &amp; locked BL." />
+  <meta name="twitter:image" content="https://vickwv.github.io/moto-global-flasher/og-card.png" />
+
+  <!-- Structured Data 1: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "moto-global-flasher",
+    "alternateName": ["Moto Global Flasher", "Moto Flash Pro macOS Linux Alternative"],
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS, Windows, Linux",
+    "softwareVersion": "2.2.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://vickwv.github.io/moto-global-flasher/",
+    "downloadUrl": "https://github.com/vickwv/moto-global-flasher",
+    "codeRepository": "https://github.com/vickwv/moto-global-flasher",
+    "programmingLanguage": "Python",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Vick",
+      "url": "https://vickwv.github.io/"
+    },
+    "description": "Zero-dependency cross-platform Python 3 CLI and AI Agent Skill for flashing official Motorola and Lenovo stock fastboot firmware (flashfile.xml), verifying ZIP CRC32 and MD5 hashes, enforcing Anti-Rollback downgrade protection, setting OTA carrier channels (teleu / retcn), and safely relocking the bootloader.",
+    "featureList": [
+      "Native macOS, Windows, and Linux support with zero pip dependencies",
+      "Installable as an AI Agent Skill via npx skills add vickwv/moto-global-flasher",
+      "Pre-flight environment doctor checking Python, adb, fastboot versions, USB/udev rules, and disk space",
+      "Double integrity verification: full ZIP CRC32 + per-image MD5/SHA matching flashfile.xml",
+      "Anti-Rollback downgrade detection with explicit confirmation and strict relock ban on downgrades",
+      "Zero-reboot flashing preserving oem fb_mode_clear to prevent relock hard-bricks",
+      "Per-serial state tracking, UTAG carrier verification (teleu / retcn), and post-flash ADB audit"
+    ]
+  }
+  </script>
+
+  <!-- Structured Data 2: HowTo -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Flash Global ROM on Lenovo Legion Y70 2026 (Motorola Edge 70 Max) and Safely Relock Bootloader",
+    "description": "Step-by-step guide to convert China ROM (XT2611-1) to official EU Global ROM (XT2611-3 / avr) on macOS, Windows, or Linux with working teleu OTA updates and a relocked bootloader.",
+    "totalTime": "PT25M",
+    "tool": [
+      {"@type": "HowToTool", "name": "Python 3.8+"},
+      {"@type": "HowToTool", "name": "Android SDK Platform Tools (adb and fastboot >= 33.0)"},
+      {"@type": "HowToTool", "name": "moto-global-flasher CLI or AI Agent Skill"},
+      {"@type": "HowToTool", "name": "Official Motorola Edge 70 Max TELEU/RETEU fastboot firmware (.zip)"}
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Check prerequisites with doctor",
+        "text": "Run `python3 moto_flasher.py doctor` to verify Python, adb/fastboot versions, USB/udev setup, and at least 30 GiB free disk space."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Inspect device and extract single-line unlock data",
+        "text": "Enable OEM Unlocking and USB Debugging on the phone, then run `python3 moto_flasher.py check --reboot-bootloader --get-unlock-data` and paste the output into Motorola's official unlock portal to receive your 20-character unlock code by email."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Download matching or newer Global firmware",
+        "text": "Run `python3 moto_flasher.py catalog --channel TELEU` and download a firmware build equal to or newer than your current Android version and build number using `python3 moto_flasher.py download`."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Unlock bootloader",
+        "text": "Run `python3 moto_flasher.py unlock --code YOUR_CODE` and confirm on the phone screen with Volume + Power keys. Keep the phone in Fastboot mode."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 5,
+        "name": "Verify checksums and flash without rebooting",
+        "text": "Run `python3 moto_flasher.py flash --firmware firmware.zip`. The tool checks Anti-Rollback, validates ZIP CRC32 and every image's MD5, flashes all partitions, executes fb_mode_clear, and intentionally stays in Fastboot without rebooting."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 6,
+        "name": "Set carrier channel to teleu, relock bootloader, and run post-check",
+        "text": "While still in Fastboot (never having booted Android), run `python3 moto_flasher.py relock --carrier teleu --reboot`. After setup, run `python3 moto_flasher.py post-check --expected-carrier teleu` to verify green Verified Boot, locked bootloader, and active baseband."
+      }
+    ]
+  }
+  </script>
+
+  <!-- Structured Data 3: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I flash Lenovo Legion Y70 2026 (Motorola Edge 70 Max) Global ROM on macOS or Linux without Moto Flash Pro?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Moto Flash Pro is Windows-only, whereas moto-global-flasher runs natively on macOS, Linux, and Windows using only the Python 3 standard library plus official adb and fastboot. It parses flashfile.xml, verifies ZIP CRC32 and per-image MD5 checksums, and flashes every partition without rebooting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does reteu fail to get OTA updates on a converted China-version Motorola phone, and why should I use teleu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Although RETEU and TELEU share identical XT2611-3_AVR_RETEU firmware files, Motorola's update servers route OTAs by the persisted carrier UTAG. Setting fastboot oem config carrier teleu is real-device verified on avr (XT2611-1 to XT2611-3) to receive official OTA updates (for example W3WW36.65-64-4 to W3WWS36.65-64-4-1), whereas reteu often receives no OTAs on converted China hardware."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I relock the bootloader after flashing Global ROM without getting No OS found or a hard brick?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never boot into Android between flashing and relocking. Stay in Fastboot immediately after a 100% error-free flash of a firmware version equal to or newer than your previous build, persist the carrier UTAG (teleu), wipe userdata/metadata/cache, and run fastboot oem lock. moto-global-flasher strips all reboot commands during flashing and enforces per-serial state checks before relocking."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "After converting Legion Y70 2026 to Global ROM and relocking, do OTA updates, banking apps, and bypass charging work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Real-device post-check verification confirms ro.boot.verifiedbootstate=green, ro.boot.flash.locked=1, ro.boot.vbmeta.device_state=locked, certified Google Play Protect for banking apps and Google Pay, Android Auto, preserved bypass charging, and working official OTA updates."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is OEM Unlocking greyed out on a new or freshly relocked Motorola phone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Motorola's server-side activation check requires the phone to stay powered on and connected to Wi-Fi or cellular data for 7 to 10 days before enabling the OEM Unlocking toggle. Manually changing the system date does not bypass this timer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does adb devices show nothing on macOS with error usb_osx.cpp e00002c7?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Recent macOS releases frequently hit an IOKit interface plugin error (e00002c7) with adb's default macOS USB backend. moto-global-flasher automatically restarts adb with ADB_LIBUSB=1, or you can run adb kill-server && ADB_LIBUSB=1 adb devices -l."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I downgrade from Android 17 to Android 16 or an older build and relock the bootloader?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Relocking over a firmware downgrade triggers Anti-Rollback protection and almost certainly causes a hard brick. moto-global-flasher detects both major and same-major build downgrades, requires explicit DOWNGRADE confirmation before flashing, and permanently blocks relocking for that device's downgraded flash state."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I install moto-global-flasher as an AI Agent Skill?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Run npx skills add vickwv/moto-global-flasher. It ships a standards-compliant root SKILL.md compatible with Claude Code, Codex, Cursor, Antigravity, OpenCode, and other Agent Skills clients."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #181f2e;
+      --border: #263147;
+      --text: #e6edf7;
+      --muted: #9aa7bd;
+      --accent: #4ea1ff;
+      --accent-soft: rgba(78, 161, 255, 0.14);
+      --green: #38d399;
+      --red: #ff6b6b;
+      --amber: #f5b942;
+      --code-bg: #090c12;
+      --radius: 12px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-2: #f1f5f9;
+        --border: #dce3ee;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0f62fe;
+        --accent-soft: rgba(15, 98, 254, 0.08);
+        --green: #0d9468;
+        --red: #d92d20;
+        --amber: #b45309;
+        --code-bg: #0f172a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 980px; margin: 0 auto; padding: 28px 20px 72px; }
+    header.nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--text); }
+    .nav-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; }
+    .lang-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 5px 12px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+    .lang-btn:hover { border-color: var(--accent); }
+    .hero { padding: 36px 0 24px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 4px 10px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border);
+    }
+    .badge.ok { color: var(--green); background: rgba(56, 211, 153, 0.12); }
+    h1 { font-size: clamp(1.75rem, 3.6vw, 2.55rem); line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.05rem; color: var(--muted); max-width: 780px; margin: 0 0 22px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px;
+      font-weight: 600; font-size: 0.95rem; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+    .cmd-box {
+      position: relative; background: var(--code-bg); color: #e6edf7; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 82px 14px 16px; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem;
+      margin: 10px 0 14px;
+    }
+    .copy-btn {
+      position: absolute; top: 9px; right: 10px; padding: 5px 10px; border-radius: 7px;
+      border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; font-size: 0.78rem;
+    }
+    .copy-btn:hover { background: #334155; }
+    section { margin-top: 38px; }
+    h2 { font-size: 1.38rem; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 1.05rem; margin: 18px 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px;
+    }
+    .card h3 { margin-top: 0; }
+    .danger {
+      background: rgba(255, 107, 107, 0.08); border: 1px solid rgba(255, 107, 107, 0.38);
+      border-radius: var(--radius); padding: 16px 20px;
+    }
+    .danger h3 { color: var(--red); margin-top: 0; }
+    table {
+      width: 100%; border-collapse: collapse; margin: 12px 0; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; font-size: 0.92rem;
+    }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface-2); padding: 2px 6px; border-radius: 5px; font-size: 0.88em;
+    }
+    .cmd-box code { background: transparent; padding: 0; color: inherit; }
+    details {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 16px; margin-bottom: 10px;
+    }
+    summary { font-weight: 600; cursor: pointer; }
+    details p { margin: 8px 0 0; color: var(--muted); }
+    footer {
+      margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 0.88rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    [data-lang="zh"] { display: none; }
+    body.zh [data-lang="en"] { display: none; }
+    body.zh [data-lang="zh"] { display: block; }
+    body.zh span[data-lang="zh"], body.zh a[data-lang="zh"] { display: inline; }
+    span[data-lang="en"], a[data-lang="en"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <div class="brand">moto-global-flasher <span style="color:var(--muted);font-weight:400;">v2.2.0</span></div>
+      <div class="nav-links">
+        <a href="https://github.com/vickwv/moto-global-flasher">GitHub</a>
+        <a href="https://github.com/vickwv/moto-global-flasher/blob/main/SKILL.md">SKILL.md</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/">InfinitasReset Blog</a>
+        <button class="lang-btn" id="langToggle" type="button">中文 / EN</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="badges">
+          <span class="badge">Windows · macOS · Linux</span>
+          <span class="badge">Python 3.8+ Zero Dependencies</span>
+          <span class="badge ok">Verified: Legion Y70 2026 → Edge 70 Max (teleu OTA + Locked BL)</span>
+          <span class="badge">AI Agent Skill Ready</span>
+        </div>
+
+        <h1 data-lang="en">Flash Motorola &amp; Lenovo Global ROM on macOS, Windows &amp; Linux — Safely Relock &amp; Keep OTA</h1>
+        <h1 data-lang="zh">跨平台（macOS / Windows / Linux）摩托罗拉 &amp; 联想刷官方国际版与安全回锁工具</h1>
+
+        <p class="lead" data-lang="en">
+          A free, zero-dependency CLI &amp; AI Agent Skill alternative to Windows-only Moto Flash Pro. Real-device verified on
+          <strong>Lenovo Legion Y70 2026 (XT2611-1) → Motorola Edge 70 Max Global ROM (XT2611-3 / avr)</strong> with
+          <code>ro.carrier=teleu</code>, <code>verifiedbootstate=green</code>, relocked bootloader, banking apps, bypass charging, and working official OTA updates.
+        </p>
+        <p class="lead" data-lang="zh">
+          免费、零第三方依赖的开源命令行工具与 AI Agent Skill，彻底替代仅限 Windows 的 Moto Flash Pro。已在
+          <strong>国行拯救者 Legion Y70 2026（XT2611-1）→ 欧版 Motorola Edge 70 Max（XT2611-3 / avr）</strong>
+          全程真机实测通过：<code>ro.carrier=teleu</code>、<code>verifiedbootstate=green</code>、完整回锁 BL、银行 App / 旁路充电正常，并已实测收到官方 OTA 更新。
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/vickwv/moto-global-flasher">View on GitHub</a>
+          <a class="btn" href="https://github.com/vickwv/moto-global-flasher/blob/main/README_ZH.md">中文完整指南</a>
+          <a class="btn" href="/2026/12/12/legion-y70-2026-global-rom-moto-flasher/">实测避坑博文</a>
+        </div>
+
+        <h3 data-lang="en">Install as an AI Agent Skill (Claude Code · Codex · Cursor · Antigravity · OpenCode)</h3>
+        <h3 data-lang="zh">一键安装为 AI Agent Skill（Claude Code · Codex · Cursor · Antigravity · OpenCode）</h3>
+        <div class="cmd-box">
+          <code>npx skills add vickwv/moto-global-flasher</code>
+          <button class="copy-btn" data-copy="npx skills add vickwv/moto-global-flasher">Copy</button>
+        </div>
+
+        <h3 data-lang="en">Or run directly with Python 3 (zero pip install)</h3>
+        <h3 data-lang="zh">或者直接用 Python 3 免安装运行（零第三方依赖）</h3>
+        <div class="cmd-box">
+          <code>git clone https://github.com/vickwv/moto-global-flasher.git &amp;&amp; cd moto-global-flasher &amp;&amp; python3 moto_flasher.py doctor</code>
+          <button class="copy-btn" data-copy="git clone https://github.com/vickwv/moto-global-flasher.git && cd moto-global-flasher && python3 moto_flasher.py doctor">Copy</button>
+        </div>
+      </div>
+
+      <section>
+        <h2 data-lang="en">Real-Device Verified Results (Legion Y70 2026 → Edge 70 Max)</h2>
+        <h2 data-lang="zh">真机全流程实测验收数据（拯救者 Y70 2026 → Edge 70 Max）</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Property / 检查项</th>
+              <th>Before (China ROM)</th>
+              <th>After Global Flash + Relock + Official OTA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Device / Model</td>
+              <td>Legion Y70 2026 (<code>XT2611-1</code> / <code>avr_cn</code>)</td>
+              <td><strong>motorola edge 70 max</strong> (<code>XT2611-3</code> / <code>avr_g</code>)</td>
+            </tr>
+            <tr>
+              <td>Android / Build</td>
+              <td>Android 16 / <code>W3WWL36.65-48-7</code> (2026-07-01)</td>
+              <td>Android 16 / <code>W3WW36.65-64-4</code> → OTA <strong><code>W3WWS36.65-64-4-1</code> (2026-10-01)</strong></td>
+            </tr>
+            <tr>
+              <td>Software Channel (<code>ro.carrier</code>)</td>
+              <td><code>cmcc</code> / <code>retcn</code></td>
+              <td><strong><code>teleu</code></strong> (Official EU OTA working)</td>
+            </tr>
+            <tr>
+              <td>Verified Boot &amp; Lock State</td>
+              <td><code>green</code> / locked</td>
+              <td><strong><code>green</code> / <code>flash.locked=1</code> / <code>vbmeta=locked</code></strong></td>
+            </tr>
+            <tr>
+              <td>Daily Features</td>
+              <td>CN ZUI / delayed notifications</td>
+              <td>Play Protect certified, banking apps, Android Auto, bypass charging preserved</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2 data-lang="en">4 Hard-Brick Red Lines Enforced Automatically</h2>
+        <h2 data-lang="zh">自动守护的 4 条防硬砖红线</h2>
+        <div class="danger">
+          <h3 data-lang="en">Why people brick Motorola CN→Global conversions — and how this tool stops it</h3>
+          <h3 data-lang="zh">为什么很多人国行刷国际版回锁变砖？本工具如何自动拦死：</h3>
+          <ul data-lang="en">
+            <li><strong>Never boot into Android before relocking:</strong> <code>flash</code> strips all <code>reboot</code> steps while keeping <code>oem fb_mode_clear</code>, leaving the phone safely in Fastboot.</li>
+            <li><strong>Anti-Rollback downgrade guard:</strong> Compares both Android major version and numeric build tuple (e.g. blocks <code>-48-7 → -25-3-4</code>). Downgrades require typing <code>DOWNGRADE</code> and <strong>permanently disable <code>relock</code></strong> for that device serial.</li>
+            <li><strong>Per-serial state machine:</strong> Invalidates stale receipts before step 1, marks failed flashes immediately, and consumes receipts after locking so half-flashed or already-booted phones cannot be relocked.</li>
+            <li><strong>Double integrity check:</strong> Full <code>.zip</code> CRC32 + Zip Slip check + per-image MD5/SHA matching <code>flashfile.xml</code> before writing a single byte.</li>
+          </ul>
+          <ul data-lang="zh">
+            <li><strong>刷完绝不提前开机进系统：</strong><code>flash</code> 强制剥离所有 <code>reboot</code> 指令并保留 <code>oem fb_mode_clear</code>，刷完稳停 Fastboot。</li>
+            <li><strong>防回滚降级拦截 + 禁回锁：</strong>同时比对 Android 大版本与构建号数字元组（例如拦停 <code>-48-7 → -25-3-4</code>）；降级必须手动输入 <code>DOWNGRADE</code> 确认，且按序列号<strong>永久封死禁止回锁</strong>。</li>
+            <li><strong>按设备序列号持久化状态机：</strong>开刷前立刻作废旧凭证，失败立刻标 <code>failed</code>，锁完即失效，防止半残刷机或过期凭证误回锁。</li>
+            <li><strong>双重合规校验：</strong>先做全包 CRC32 + Zip Slip 防穿越校验，再逐文件核对 <code>flashfile.xml</code> 官方 MD5。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-lang="en">6-Step Safe Workflow</h2>
+        <h2 data-lang="zh">完整 6 步安全刷机流程</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>1. Pre-flight Doctor</h3>
+            <div class="cmd-box"><code>python3 moto_flasher.py doctor</code><button class="copy-btn" data-copy="python3 moto_flasher.py doctor">Copy</button></div>
+            <p style="color:var(--muted);margin:0;">Checks Python, <code>adb</code>/<code>fastboot</code> (&ge;33.0), macOS/Linux/Windows USB setup, and &ge;30 GiB disk space.</p>
+          </div>
+          <div class="card">
+            <h3>2. Inspect &amp; Unlock Data</h3>
+            <div class="cmd-box"><code>python3 moto_flasher.py check --reboot-bootloader --get-unlock-data</code><button class="copy-btn" data-copy="python3 moto_flasher.py check --reboot-bootloader --get-unlock-data">Copy</button></div>
+            <p style="color:var(--muted);margin:0;">Read-only. Auto-joins the 4-segment string for <a href="https://en-us.support.motorola.com/app/standalone/bootloader/unlock-your-device-b">Motorola's Unlock Portal</a>.</p>
+          </div>
+          <div class="card">
+            <h3>3. List &amp; Download ROM</h3>
+            <div class="cmd-box"><code>python3 moto_flasher.py catalog --channel TELEU</code><button class="copy-btn" data-copy="python3 moto_flasher.py catalog --channel TELEU">Copy</button></div>
+            <p style="color:var(--muted);margin:0;">Pick a build &ge; current version and download with resumable <code>download --url ...</code>.</p>
+          </div>
+          <div class="card">
+            <h3>4. Unlock Bootloader</h3>
+            <div class="cmd-box"><code>python3 moto_flasher.py unlock --code YOUR_CODE</code><button class="copy-btn" data-copy="python3 moto_flasher.py unlock --code YOUR_CODE">Copy</button></div>
+            <p style="color:var(--muted);margin:0;">Confirm on phone screen with Volume + Power keys within ~45s. Stay in Fastboot.</p>
+          </div>
+          <div class="card">
+            <h3>5. Zero-Reboot Flash</h3>
+            <div class="cmd-box"><code>python3 moto_flasher.py flash --firmware rom.zip</code><button class="copy-btn" data-copy="python3 moto_flasher.py flash --firmware rom.zip">Copy</button></div>
+            <p style="color:var(--muted);margin:0;">Fail-fast device &amp; ARB check → CRC32 + MD5 → byte-level ETA progress → stays in Fastboot.</p>
+          </div>
+          <div class="card">
+            <h3>6. Channel &amp; Relock</h3>
+            <div class="cmd-box"><code>python3 moto_flasher.py relock --carrier teleu</code><button class="copy-btn" data-copy="python3 moto_flasher.py relock --carrier teleu">Copy</button></div>
+            <p style="color:var(--muted);margin:0;">Persists <code>teleu</code> (or <code>retcn</code> for CN ROM), wipes userdata, locks BL, then verify with <code>post-check</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-lang="en">Frequently Asked Questions</h2>
+        <h2 data-lang="zh">高频常见问题（FAQ）</h2>
+
+        <details open>
+          <summary>Can I flash Legion Y70 2026 / Motorola Global ROM on macOS or Linux without Moto Flash Pro?</summary>
+          <p>Yes. <code>moto-global-flasher</code> works natively on macOS, Linux, and Windows with Python 3 standard library + official <code>adb</code>/<code>fastboot</code>, and automatically fixes macOS <code>usb_osx.cpp e00002c7</code> via <code>ADB_LIBUSB=1</code>.</p>
+        </details>
+        <details>
+          <summary>Why use <code>teleu</code> instead of <code>reteu</code> for OTA updates?</summary>
+          <p><code>RETEU</code> and <code>TELEU</code> share identical EU firmware images on <code>avr</code>, but Motorola's OTA servers route updates by the persisted UTAG carrier. <code>teleu</code> is real-device confirmed to receive official OTA updates on converted CN hardware, whereas <code>reteu</code> often stalls.</p>
+        </details>
+        <details>
+          <summary>Why is OEM Unlocking greyed out on a new or freshly relocked phone?</summary>
+          <p>Motorola requires the phone to remain powered on and online for 7–10 days before server activation unlocks the toggle. Changing the system clock does not bypass it.</p>
+        </details>
+        <details>
+          <summary>Can I downgrade firmware (e.g. Android 17 → 16) and relock?</summary>
+          <p>No. Relocking over a downgrade triggers Anti-Rollback and almost certainly hard-bricks the device. This tool requires typing <code>DOWNGRADE</code> to proceed and strictly blocks <code>relock</code> afterward.</p>
+        </details>
+        <details>
+          <summary>Can I return to official China ROM (<code>retcn</code>) later?</summary>
+          <p>Yes. Wait 7–10 days for OEM Unlocking to re-enable, unlock again, flash an official CN firmware version equal to or newer than your Global ROM without rebooting, and run <code>python3 moto_flasher.py relock --carrier retcn</code>.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2>Credits &amp; Links</h2>
+        <p style="color:var(--muted);">
+          Special thanks to <strong><a href="https://www.youtube.com/watch?v=dHgfbxHqV6E">Martheus (@cmartheus)</a></strong> for the original YouTube tutorial,
+          <code>teleu</code> OTA verification, and brick-prevention notes that inspired this cross-platform tool.
+        </p>
+        <p>
+          <a href="https://github.com/vickwv/moto-global-flasher">GitHub Repository</a> ·
+          <a href="https://github.com/vickwv/moto-global-flasher/blob/main/SKILL.md">Agent SKILL.md</a> ·
+          <a href="https://github.com/vickwv/moto-global-flasher/blob/main/docs/SAFETY_AND_TROUBLESHOOTING.md">Safety Guide (EN)</a> ·
+          <a href="https://github.com/vickwv/moto-global-flasher/blob/main/docs/SAFETY_AND_TROUBLESHOOTING_ZH.md">防变砖排错手册 (ZH)</a> ·
+          <a href="/llms.txt">llms.txt</a>
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>MIT License · Built by Vick (<a href="https://vickwv.github.io/">InfinitasReset</a>)</span>
+      <span>Tested on Lenovo Legion Y70 2026 (XT2611-1) → Motorola Edge 70 Max (XT2611-3)</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('langToggle');
+      if (navigator.language && navigator.language.toLowerCase().indexOf('zh') === 0) {
+        document.body.classList.add('zh');
+        document.documentElement.lang = 'zh-CN';
+      }
+      btn.addEventListener('click', function () {
+        var isZh = document.body.classList.toggle('zh');
+        document.documentElement.lang = isZh ? 'zh-CN' : 'en';
+      });
+      document.querySelectorAll('.copy-btn').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var text = el.getAttribute('data-copy') || '';
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(function () {
+              var orig = el.textContent;
+              el.textContent = 'Copied!';
+              setTimeout(function () { el.textContent = orig; }, 1400);
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
