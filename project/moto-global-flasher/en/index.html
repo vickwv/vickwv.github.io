@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+
+    <meta name="author" content="Vick">
+
+
+
+    <meta name="description" content="Cross-platform (macOS, Windows, Linux) zero-dependency Python 3 CLI and AI Agent Skill alternative to Moto Flash Pro for flashing official Motorola & Lenovo stock Global ROM (flashfile.xml), enforcing Anti-Rollback safety, setting teleu OTA channel, and safely relocking the bootloader.">
+
+
+    <meta name="keywords" content="moto-global-flasher, Legion Y70 2026 Global ROM, XT2611-1 to XT2611-3, Motorola Edge 70 Max, Moto Flash Pro macOS alternative, teleu OTA fix, relock bootloader safely, AI Agent Skill">
+
+<link rel="canonical" href="https://vickwv.github.io/project/moto-global-flasher/en/">
+
+    
+<link rel="alternate" hreflang="zh-CN" href="https://vickwv.github.io/project/moto-global-flasher/">
+    
+<link rel="alternate" hreflang="en" href="https://vickwv.github.io/project/moto-global-flasher/en/">
+    
+<link rel="alternate" hreflang="x-default" href="https://vickwv.github.io/project/moto-global-flasher/en/">
+    
+
+
+
+
+<title>moto-global-flasher: Cross-Platform Motorola &amp; Lenovo Global ROM Flasher | vickFunWorld</title>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="vickFunWorld">
+<meta property="og:title" content="moto-global-flasher: Cross-Platform Motorola &amp; Lenovo Global ROM Flasher | vickFunWorld">
+
+<meta property="og:description" content="Cross-platform (macOS, Windows, Linux) zero-dependency Python 3 CLI and AI Agent Skill alternative to Moto Flash Pro for flashing official Motorola & Lenovo stock Global ROM (flashfile.xml), enforcing Anti-Rollback safety, setting teleu OTA channel, and safely relocking the bootloader.">
+
+<meta property="og:url" content="https://vickwv.github.io/project/moto-global-flasher/en/">
+<meta property="og:locale" content="en_US">
+
+<meta property="og:image" content="https://vickwv.github.io/project/moto-global-flasher/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vickwv.github.io/project/moto-global-flasher/og-card.png">
+
+<meta name="twitter:title" content="moto-global-flasher: Cross-Platform Motorola &amp; Lenovo Global ROM Flasher | vickFunWorld">
+
+<meta name="twitter:description" content="Cross-platform (macOS, Windows, Linux) zero-dependency Python 3 CLI and AI Agent Skill alternative to Moto Flash Pro for flashing official Motorola & Lenovo stock Global ROM (flashfile.xml), enforcing Anti-Rollback safety, setting teleu OTA channel, and safely relocking the bootloader.">
+
+
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "moto-global-flasher",
+  "alternateName": "Motorola & Lenovo Official Global ROM Flasher",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS, Windows, Linux",
+  "inLanguage": "en",
+  "softwareVersion": "2.2.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://vickwv.github.io/project/moto-global-flasher/en/",
+  "downloadUrl": "https://github.com/vickwv/moto-global-flasher",
+  "codeRepository": "https://github.com/vickwv/moto-global-flasher",
+  "image": "https://vickwv.github.io/project/moto-global-flasher/og-card.png",
+  "description": "Cross-platform (macOS, Windows, Linux) zero-dependency Python 3 CLI and AI Agent Skill alternative to Moto Flash Pro for flashing official Motorola and Lenovo stock fastboot firmware (flashfile.xml), enforcing Anti-Rollback protection, configuring teleu OTA channel, and safely relocking the bootloader.",
+  "author": {
+    "@type": "Person",
+    "name": "Vick",
+    "url": "https://vickwv.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Flash Global ROM on Lenovo Legion Y70 2026 (XT2611-1) to Motorola Edge 70 Max (XT2611-3) and Relock Bootloader",
+  "inLanguage": "en",
+  "description": "Use moto-global-flasher on macOS, Windows, or Linux to verify firmware integrity, enforce Anti-Rollback safety, flash official EU Global ROM without booting, set teleu OTA channel, and safely relock the bootloader.",
+  "tool": [
+    { "@type": "HowToTool", "name": "Python 3.9+" },
+    { "@type": "HowToTool", "name": "Android Platform-Tools (adb & fastboot)" },
+    { "@type": "HowToTool", "name": "moto-global-flasher CLI or AI Agent Skill" }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Check local environment prerequisites",
+      "text": "Run python3 moto_flasher.py doctor to verify Python, adb, fastboot versions, and free disk space."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Inspect device and generate unlock data",
+      "text": "Run python3 moto_flasher.py check --reboot-bootloader --get-unlock-data to confirm codename avr, current build version, and single-line Motorola unlock data."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Query and download official TELEU firmware",
+      "text": "Run python3 moto_flasher.py catalog --channel TELEU and download an official firmware package equal to or newer than the installed build."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Unlock the bootloader",
+      "text": "Run python3 moto_flasher.py unlock --code <UNLOCK_CODE> with the official Motorola unlock key and confirm on the device screen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Verify integrity and flash without rebooting",
+      "text": "Run python3 moto_flasher.py flash --firmware ./rom/<firmware>.zip to verify ZIP CRC32 and flashfile.xml MD5 checksums, guard against downgrades, and flash every step while staying in fastboot."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "Set teleu carrier channel, wipe userdata, and safely relock",
+      "text": "Before ever booting Android, run python3 moto_flasher.py relock --carrier teleu --reboot to write carrier teleu, read back UTAG, wipe userdata, and relock the bootloader."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I flash Lenovo Legion Y70 2026 or Motorola Global ROM on macOS or Linux without Moto Flash Pro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. moto-global-flasher runs natively on macOS, Linux, and Windows using only the Python 3 standard library and official adb/fastboot, and automatically fixes macOS usb_osx.cpp e00002c7 using ADB_LIBUSB=1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why should I set the software channel to teleu instead of reteu for OTA updates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Although RETEU and TELEU share the same EU firmware images, cross-region China units set to reteu often stop receiving OTA updates. Setting fastboot oem config carrier teleu has been verified on real hardware to receive official OTA updates (W3WW36.65-64-4 to W3WWS36.65-64-4-1)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why must I never boot Android before relocking the bootloader?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Booting Android after flashing writes persistent runtime state. Relocking afterward can fail Verified Boot and trigger No OS found or a hard brick. Always remain in fastboot after flashing, set carrier, erase userdata, and relock directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to relock the bootloader after a firmware downgrade?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Relocking on a downgraded build triggers hardware Anti-Rollback protection and permanently bricks the device. moto-global-flasher blocks downgrades without explicit confirmation and permanently forbids relocking for downgraded flashes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install moto-global-flasher as an AI Agent Skill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run npx skills add vickwv/moto-global-flasher to install it for Claude Code, Codex, Cursor, Antigravity, or OpenCode."
+      }
+    }
+  ]
+}
+</script>
+
+
+
+
+
+    <link rel="icon" href="/favicon.ico">
+
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto+Mono&display=swap');
+</style>
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/menu.js"></script>
+    
+
+
+
+
+
+
+
+
+
+
+  <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="vickFunWorld" type="application/atom+xml">
+</head>
+  <body>
+    <div class="mask-border">
+    </div>
+
+    <div class="wrapper">
+
+      <div class="header">
+  <div class="flex-container">
+    <div class="header-inner">
+      <div class="site-brand-container">
+        <a href="/">
+          
+            vickFunWorld.
+          
+        </a>
+      </div>
+      <div id="menu-btn" class="menu-btn" onclick="toggleMenu()">
+        Menu
+      </div>
+      
+      <nav class="site-nav">
+        <ul class="menu-list">
+          
+            
+              <li class="menu-item">
+                <a href="/">Home</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/archives/">Archive</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/tags/">Tags</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/project/">Projects</a>
+              </li> 
+                   
+          
+          
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="/js/menu.js"></script>
+
+
+      <div class="main">
+        <div class="flex-container">
+          <article id="post">
+
+  
+    <div class="post-head">
+    <div class="post-info">
+        <div class="post-title">
+            
+            
+                moto-global-flasher: Cross-Platform Motorola &amp; Lenovo Global ROM Flasher
+            
+            
+        </div>
+        
+            <div class="lang-switch-bar" role="navigation" aria-label="Language Switcher">
+                <span class="lang-switch-label">Language:</span>
+                
+                    
+                        <a class="lang-switch-btn" href="/project/moto-global-flasher/">中文版</a>
+                    
+                
+                    
+                        <span class="lang-switch-btn is-active" aria-current="page">English (Current)</span>
+                    
+                
+            </div>
+        
+    </div>
+    <div class="h-line-primary"></div>
+</div>
+    <div class="post-content">
+    <p><code>moto-global-flasher</code> is a cross-platform (<strong>macOS &#x2F; Windows &#x2F; Linux</strong>), zero-dependency Python 3 CLI and AI Agent Skill alternative to Windows-only Moto Flash Pro. It automates official Motorola and Lenovo stock fastboot firmware (<code>flashfile.xml</code>) flashing, integrity verification, Anti-Rollback downgrade protection, OTA software channel setup (<code>teleu</code> &#x2F; <code>retcn</code>), and safe bootloader relocking.</p>
+<ul>
+<li><strong>GitHub Repository</strong>: <a href="https://github.com/vickwv/moto-global-flasher">https://github.com/vickwv/moto-global-flasher</a></li>
+<li><strong>All Projects</strong>: <a href="/project/">vickFunWorld Projects</a></li>
+</ul>
+<hr>
+<h2 id="Install-as-an-AI-Agent-Skill-1-Command"><a href="#Install-as-an-AI-Agent-Skill-1-Command" class="headerlink" title="Install as an AI Agent Skill (1 Command)"></a>Install as an AI Agent Skill (1 Command)</h2><p>If you use Claude Code, Codex, Cursor, Antigravity, or OpenCode, install the skill directly so your AI agent can guide every step with strict hard-brick guardrails:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx skills add vickwv/moto-global-flasher</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="Built-In-Safety-Guardrails"><a href="#Built-In-Safety-Guardrails" class="headerlink" title="Built-In Safety Guardrails"></a>Built-In Safety Guardrails</h2><ol>
+<li><strong>Prerequisite Diagnostics (<code>doctor</code>)</strong>: Verifies Python 3, <code>adb</code>, <code>fastboot</code> versions, and free disk space before flashing begins.</li>
+<li><strong>Dual Integrity Verification (CRC32 + MD5)</strong>: Verifies every entry in the firmware ZIP via CRC32, extracts cleanly, and checks every image referenced in <code>flashfile.xml</code> against its official MD5 hash.</li>
+<li><strong>Anti-Rollback Downgrade Protection</strong>: Compares the device’s current build against the target firmware. Any major or minor downgrade requires explicit confirmation and <strong>permanently disables bootloader relocking</strong> for that flash.</li>
+<li><strong>Zero-Reboot Safe Flashing</strong>: Parses <code>flashfile.xml</code>, executes steps inside the extracted directory in exact order, preserves <code>oem fb_mode_clear</code>, and never auto-reboots into Android so you stay safely inside fastboot until relocking completes.</li>
+<li><strong>Automatic macOS USB Fix</strong>: Automatically falls back to <code>ADB_LIBUSB=1</code> when macOS hits <code>usb_osx.cpp:168 Unable to create an interface plug-in (e00002c7)</code>.</li>
+<li><strong>Per-Device State Isolation</strong>: Tracks verification and downgrade state per device serial number so <code>relock</code> refuses to run on unverified or downgraded builds.</li>
+</ol>
+<hr>
+<h2 id="6-Step-CLI-Workflow"><a href="#6-Step-CLI-Workflow" class="headerlink" title="6-Step CLI Workflow"></a>6-Step CLI Workflow</h2><p>Clone the repository and run each step in order:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/vickwv/moto-global-flasher.git</span><br><span class="line"><span class="built_in">cd</span> moto-global-flasher</span><br><span class="line"></span><br><span class="line"><span class="comment"># 0. Verify Python, adb, fastboot, and free disk space</span></span><br><span class="line">python3 moto_flasher.py doctor</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. Inspect device codename/build and format single-line unlock data</span></span><br><span class="line">python3 moto_flasher.py check --reboot-bootloader --get-unlock-data</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. Browse official TELEU firmware images and download with resume support</span></span><br><span class="line">python3 moto_flasher.py catalog --channel TELEU</span><br><span class="line">python3 moto_flasher.py download --url <span class="string">&quot;&lt;OFFICIAL_FIRMWARE_ZIP_URL&gt;&quot;</span> --output-dir ./rom</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. Unlock bootloader using your official Motorola unlock key (confirm on phone)</span></span><br><span class="line">python3 moto_flasher.py unlock --code &lt;UNLOCK_CODE&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. Check Anti-Rollback, verify CRC32 + MD5, and flash without rebooting</span></span><br><span class="line">python3 moto_flasher.py flash --firmware ./rom/&lt;FIRMWARE_FILE&gt;.zip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. Set carrier to teleu, verify UTAG readback, wipe userdata, and safely relock</span></span><br><span class="line">python3 moto_flasher.py relock --carrier teleu --reboot</span><br><span class="line"></span><br><span class="line"><span class="comment"># 6. After first boot with USB debugging enabled, verify final health</span></span><br><span class="line">python3 moto_flasher.py post-check --expected-carrier teleu</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="Real-Hardware-Verification"><a href="#Real-Hardware-Verification" class="headerlink" title="Real-Hardware Verification"></a>Real-Hardware Verification</h2><p>Tested end-to-end on macOS converting a China <strong>Lenovo Legion Y70 2026 (<code>XT2611-1</code>, codename <code>avr</code>)</strong> to official EU Global ROM <strong>Motorola Edge 70 Max (<code>XT2611-3</code>)</strong>, relocking the bootloader, and receiving an official OTA update:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Before (China ROM)</th>
+<th>After Flash, Relock &amp; Official OTA</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Device Model</td>
+<td>Lenovo Legion Y70 2026 (<code>XT2611-1</code>)</td>
+<td><code>motorola edge 70 max</code> (<code>avr_g</code>)</td>
+</tr>
+<tr>
+<td>Build Version</td>
+<td>Android 16 &#x2F; <code>W3WWL36.65-48-7</code> (2026-07-01)</td>
+<td><code>W3WW36.65-64-4</code> -&gt; Official OTA <code>W3WWS36.65-64-4-1</code> (2026-10-01)</td>
+</tr>
+<tr>
+<td>Software Channel (<code>ro.carrier</code>)</td>
+<td><code>cmcc</code></td>
+<td><code>teleu</code></td>
+</tr>
+<tr>
+<td>Verified Boot (<code>verifiedbootstate</code>)</td>
+<td><code>green</code></td>
+<td><code>green</code></td>
+</tr>
+<tr>
+<td>Bootloader Lock</td>
+<td>Locked</td>
+<td><code>flash.locked=1</code> &#x2F; <code>vbmeta=locked</code></td>
+</tr>
+<tr>
+<td>Everyday Features</td>
+<td>China ZUI</td>
+<td>Google Play Certified, banking apps working, bypass charging preserved, Android Auto working</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="4-Hard-Brick-Red-Lines"><a href="#4-Hard-Brick-Red-Lines" class="headerlink" title="4 Hard-Brick Red Lines"></a>4 Hard-Brick Red Lines</h2><ol>
+<li><strong>Never boot Android before relocking the bootloader</strong>: Booting once writes runtime state to persistent storage. Running <code>fastboot oem lock</code> afterward can fail Verified Boot and trigger <code>No OS found</code> or a hard brick. Always remain in fastboot after flashing, set carrier, wipe userdata, and relock directly.</li>
+<li><strong>Never downgrade and relock</strong>: Even within Android 16, downgrading from <code>W3WWL36.65-48-7</code> to an older <code>W3WW36.65-25-3-4</code> build and relocking will trip hardware Anti-Rollback fuses. Always pick an equal or newer build.</li>
+<li><strong>Set software channel to <code>teleu</code>, not <code>reteu</code></strong>: Although <code>RETEU</code> and <code>TELEU</code> share the exact same EU ROM images, cross-region China units set to <code>reteu</code> frequently receive no OTA updates. Verified <code>teleu</code> receives official OTAs cleanly.</li>
+<li><strong>Only relock on unmodified official stock firmware</strong>: Never relock with custom recoveries, root patches, or modified partitions installed.</li>
+</ol>
+<hr>
+<h2 id="Frequently-Asked-Questions"><a href="#Frequently-Asked-Questions" class="headerlink" title="Frequently Asked Questions"></a>Frequently Asked Questions</h2><h3 id="Can-I-flash-Lenovo-Legion-Y70-2026-or-Motorola-Global-ROM-on-macOS-or-Linux-without-Moto-Flash-Pro"><a href="#Can-I-flash-Lenovo-Legion-Y70-2026-or-Motorola-Global-ROM-on-macOS-or-Linux-without-Moto-Flash-Pro" class="headerlink" title="Can I flash Lenovo Legion Y70 2026 or Motorola Global ROM on macOS or Linux without Moto Flash Pro?"></a>Can I flash Lenovo Legion Y70 2026 or Motorola Global ROM on macOS or Linux without Moto Flash Pro?</h3><p>Yes. <code>moto-global-flasher</code> works natively on macOS, Linux, and Windows with only the Python 3 standard library and official <code>adb</code> &#x2F; <code>fastboot</code>, and automatically fixes macOS <code>usb_osx.cpp:168 (e00002c7)</code> via <code>ADB_LIBUSB=1</code>.</p>
+<h3 id="Why-should-I-set-the-software-channel-to-teleu-instead-of-reteu"><a href="#Why-should-I-set-the-software-channel-to-teleu-instead-of-reteu" class="headerlink" title="Why should I set the software channel to teleu instead of reteu?"></a>Why should I set the software channel to <code>teleu</code> instead of <code>reteu</code>?</h3><p>Even though <code>RETEU</code> and <code>TELEU</code> share the same official EU firmware images, cross-region China devices configured with <code>reteu</code> commonly fail to receive OTA updates. Configuring <code>fastboot oem config carrier teleu</code> before relocking has been verified on real hardware to receive official security OTA updates (<code>W3WWS36.65-64-4-1</code>).</p>
+<h3 id="What-if-I-already-booted-into-Android-and-now-want-to-relock"><a href="#What-if-I-already-booted-into-Android-and-now-want-to-relock" class="headerlink" title="What if I already booted into Android and now want to relock?"></a>What if I already booted into Android and now want to relock?</h3><p>Do not run <code>oem lock</code> directly after booting into Android. Instead, re-flash the complete official firmware of the same or newer build version without booting, then set carrier, wipe userdata, and relock immediately from fastboot.</p>
+<h3 id="Does-this-tool-only-work-on-Legion-Y70-2026"><a href="#Does-this-tool-only-work-on-Legion-Y70-2026" class="headerlink" title="Does this tool only work on Legion Y70 2026?"></a>Does this tool only work on Legion Y70 2026?</h3><p>The core <code>flashfile.xml</code> parser, CRC32&#x2F;MD5 verifier, zero-reboot flasher, Anti-Rollback guard, and relock workflow work across official Motorola and Lenovo <code>flashfile.xml</code> stock packages. Always run <code>check</code> first to verify your device codename and official firmware compatibility.</p>
+<h3 id="Where-can-I-ask-questions-or-submit-a-tested-device-report"><a href="#Where-can-I-ask-questions-or-submit-a-tested-device-report" class="headerlink" title="Where can I ask questions or submit a tested device report?"></a>Where can I ask questions or submit a tested device report?</h3><p>Leave a comment below or open an issue on GitHub: <a href="https://github.com/vickwv/moto-global-flasher/issues/new/choose">Report a Tested Device &#x2F; Bug</a>.</p>
+<hr>
+<h2 id="Credits"><a href="#Credits" class="headerlink" title="Credits"></a>Credits</h2><p>Special thanks to YouTube creator <a href="https://www.youtube.com/watch?v=dHgfbxHqV6E">Martheus (<code>@cmartheus</code>)</a> for the original hands-on tutorial, anti-brick insights, and <code>teleu</code> OTA channel discovery.</p>
+
+</div> 
+
+<script>
+    window.onload = detectors();
+</script>
+    
+      <div class="post-comment">
+
+    
+        <div class="comment-section-header">
+            <div class="h-line-secondary"></div>
+            <h2 class="comment-section-title">Comments &amp; Feedback</h2>
+        </div>
+        <div id="utterances-container">
+            <script src="https://utteranc.es/client.js"
+                    repo="vickwv/vickwv.github.io"
+                    issue-term="pathname"
+                    label="comment"
+                    theme="github-light"
+                    crossorigin="anonymous"
+                    async>
+            </script>
+        </div>
+    
+
+     
+
+     
+    
+    
+
+</div>
+    
+  
+</article>
+        </div>
+      </div>
+      
+      <div class="footer">
+    <div class="flex-container">
+        <div class="footer-text">
+            
+            
+            
+                Powered by <a href="https://hexo.io/">Hexo</a> & <a href="https://github.com/zoeingwingkei/frame/">Frame</a>
+                
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    
+    
+
+  </body>
+</html>

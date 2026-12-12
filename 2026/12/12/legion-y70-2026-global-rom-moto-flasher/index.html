@@ -6,17 +6,42 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
+
     <meta name="author" content="Vick">
 
 
 
-    <meta name="description" content="InfinitasReset">
+    <meta name="description" content="国行联想拯救者 Y70 2026（XT2611-1）在 macOS 上刷入官方欧版 Edge 70 Max（XT2611-3）并安全回锁 Bootloader、改 teleu 渠道实测收到官方 OTA 的完整过程，附开源跨平台工具与 AI Agent Skill。">
+
+
+<link rel="canonical" href="https://vickwv.github.io/2026/12/12/legion-y70-2026-global-rom-moto-flasher/">
 
 
 
 
+<title>拯救者 Y70 2026（XT2611-1）Mac 刷欧版 Edge 70 Max 国际版并安全回锁实测（含开源工具与 AI Agent Skill） | vickFunWorld</title>
 
-<title>拯救者 Y70 2026（XT2611-1）Mac 刷欧版 Edge 70 Max 国际版并安全回锁实测（含开源工具与 AI Agent Skill） | InfinitasReset</title>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="vickFunWorld">
+<meta property="og:title" content="拯救者 Y70 2026（XT2611-1）Mac 刷欧版 Edge 70 Max 国际版并安全回锁实测（含开源工具与 AI Agent Skill） | vickFunWorld">
+
+<meta property="og:description" content="国行联想拯救者 Y70 2026（XT2611-1）在 macOS 上刷入官方欧版 Edge 70 Max（XT2611-3）并安全回锁 Bootloader、改 teleu 渠道实测收到官方 OTA 的完整过程，附开源跨平台工具与 AI Agent Skill。">
+
+<meta property="og:url" content="https://vickwv.github.io/2026/12/12/legion-y70-2026-global-rom-moto-flasher/">
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://vickwv.github.io/project/moto-global-flasher/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vickwv.github.io/project/moto-global-flasher/og-card.png">
+
+<meta name="twitter:title" content="拯救者 Y70 2026（XT2611-1）Mac 刷欧版 Edge 70 Max 国际版并安全回锁实测（含开源工具与 AI Agent Skill） | vickFunWorld">
+
+<meta name="twitter:description" content="国行联想拯救者 Y70 2026（XT2611-1）在 macOS 上刷入官方欧版 Edge 70 Max（XT2611-3）并安全回锁 Bootloader、改 teleu 渠道实测收到官方 OTA 的完整过程，附开源跨平台工具与 AI Agent Skill。">
+
+
+
 
 
 
@@ -52,7 +77,7 @@
 
 
 
-  <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="InfinitasReset" type="application/atom+xml">
+  <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="vickFunWorld" type="application/atom+xml">
 </head>
   <body>
     <div class="mask-border">
@@ -66,31 +91,38 @@
       <div class="site-brand-container">
         <a href="/">
           
-            Frame.
+            vickFunWorld.
           
         </a>
       </div>
       <div id="menu-btn" class="menu-btn" onclick="toggleMenu()">
-        Menu
+        菜单
       </div>
+      
       <nav class="site-nav">
         <ul class="menu-list">
           
             
               <li class="menu-item">
-                <a href="/">Home</a>
+                <a href="/">首页</a>
               </li> 
                    
           
             
               <li class="menu-item">
-                <a href="/archives/">Archive</a>
+                <a href="/archives/">归档</a>
               </li> 
                    
           
             
               <li class="menu-item">
-                <a href="/tags/">Tag</a>
+                <a href="/tags/">标签</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/project/">项目</a>
               </li> 
                    
           
@@ -158,7 +190,7 @@
 </div>
     <div class="post-content">
     <p>前几天入手了一台国行 <strong>拯救者手机 Y70 新一代（Legion Y70 2026，型号 <code>XT2611-1</code>，代号 <code>avr</code>）</strong>。它和海外版 <strong>Motorola Edge 70 Max（<code>XT2611-3</code>）</strong> 硬件同源，刷入官方欧版国际固件后不仅可以去掉国行广告与推送延迟，还能<strong>安全回锁 Bootloader、保留旁路充电、通过 Google Play 认证（银行 App 正常），并且照常接收官方 OTA 更新</strong>。</p>
-<p>因为手头主力机是 Mac，懒得折腾 Windows 专属的 Moto Flash Pro，干脆在 macOS 上直接用 <code>fastboot</code> 跑完了全流程，并顺手把整套经验做成了跨平台（Windows &#x2F; macOS &#x2F; Linux）零依赖开源工具与 AI Agent Skill：<strong><a href="https://vickwv.github.io/moto-global-flasher/">moto-global-flasher</a></strong>（GitHub：<a href="https://github.com/vickwv/moto-global-flasher">vickwv&#x2F;moto-global-flasher</a>）。</p>
+<p>因为手头主力机是 Mac，懒得折腾 Windows 专属的 Moto Flash Pro，干脆在 macOS 上直接用 <code>fastboot</code> 跑完了全流程，并顺手把整套经验做成了跨平台（Windows &#x2F; macOS &#x2F; Linux）零依赖开源工具与 AI Agent Skill：<strong><a href="/project/moto-global-flasher/">moto-global-flasher</a></strong>（GitHub：<a href="https://github.com/vickwv/moto-global-flasher">vickwv&#x2F;moto-global-flasher</a>）。</p>
 <hr>
 <h2 id="一、真机实测结果（100-满绿-实测收到官方-OTA）"><a href="#一、真机实测结果（100-满绿-实测收到官方-OTA）" class="headerlink" title="一、真机实测结果（100% 满绿 + 实测收到官方 OTA）"></a>一、真机实测结果（100% 满绿 + 实测收到官方 OTA）</h2><table>
 <thead>
@@ -228,7 +260,7 @@
 
 <hr>
 <h2 id="相关链接与致谢"><a href="#相关链接与致谢" class="headerlink" title="相关链接与致谢"></a>相关链接与致谢</h2><ul>
-<li><strong>工具文档主页</strong>：<a href="https://vickwv.github.io/moto-global-flasher/">https://vickwv.github.io/moto-global-flasher/</a></li>
+<li><strong>工具文档主页（中文 &#x2F; English）</strong>：<a href="/project/moto-global-flasher/">https://vickwv.github.io/project/moto-global-flasher/</a></li>
 <li><strong>GitHub 开源仓库</strong>：<a href="https://github.com/vickwv/moto-global-flasher">https://github.com/vickwv/moto-global-flasher</a></li>
 <li><strong>致谢原作者</strong>：特别感谢 YouTube 博主 <a href="https://www.youtube.com/watch?v=dHgfbxHqV6E">Martheus (<code>@cmartheus</code>)</a> 分享的原始实测视频教程、防变砖避坑经验与 <code>teleu</code> OTA 验证。</li>
 </ul>
@@ -257,6 +289,23 @@
 
     
       <div class="post-comment">
+
+    
+        <div class="comment-section-header">
+            <div class="h-line-secondary"></div>
+            <h2 class="comment-section-title">评论与留言</h2>
+        </div>
+        <div id="utterances-container">
+            <script src="https://utteranc.es/client.js"
+                    repo="vickwv/vickwv.github.io"
+                    issue-term="pathname"
+                    label="comment"
+                    theme="github-light"
+                    crossorigin="anonymous"
+                    async>
+            </script>
+        </div>
+    
 
      
 

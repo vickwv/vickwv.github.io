@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F8F8F7"/>
+  <rect x="44" y="44" width="1112" height="542" fill="#FFFFFF" stroke="#373633" stroke-width="4"/>
+  <rect x="44" y="44" width="1112" height="10" fill="#373633"/>
+
+  <text x="92" y="114" fill="#373633" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700">vickFunWorld.</text>
+  <rect x="274" y="88" width="290" height="34" fill="#F4F4F4" stroke="#E8E8E8" stroke-width="1.5"/>
+  <text x="419" y="110" text-anchor="middle" fill="#373633" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="600">Windows · macOS · Linux · AI Skill</text>
+  <rect x="580" y="88" width="296" height="34" fill="#EAF5FA" stroke="#0177AA" stroke-width="1.5"/>
+  <text x="728" y="110" text-anchor="middle" fill="#0177AA" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="600">Verified: teleu OTA + Locked BL</text>
+
+  <line x1="92" y1="146" x2="1108" y2="146" stroke="#E8E8E8" stroke-width="2"/>
+
+  <text x="92" y="232" fill="#373633" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="62" font-weight="800" letter-spacing="-1">moto-global-flasher</text>
+
+  <text x="92" y="288" fill="#5A5955" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="500">Cross-Platform Motorola &amp; Lenovo Global ROM Flasher</text>
+  <text x="92" y="328" fill="#7D7C78" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="23">Legion Y70 2026 (XT2611-1) → Motorola Edge 70 Max (XT2611-3 / avr)</text>
+
+  <rect x="92" y="372" width="1016" height="72" fill="#F4F4F4" stroke="#373633" stroke-width="2"/>
+  <text x="122" y="417" fill="#0177AA" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="26" font-weight="600">$ npx skills add vickwv/moto-global-flasher</text>
+
+  <text x="92" y="504" fill="#373633" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="21" font-weight="500">✓ Zero-Reboot Safe Relock   ✓ CRC32 + MD5 Check   ✓ Anti-Rollback Guard   ✓ Zero Dependencies</text>
+  <text x="92" y="546" fill="#7D7C78" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18">vickwv.github.io/project/moto-global-flasher/  ·  github.com/vickwv/moto-global-flasher</text>
+</svg>

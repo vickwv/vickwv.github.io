@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+
+    <meta name="author" content="Vick">
+
+
+
+    <meta name="description" content="跨平台（macOS / Windows / Linux）零依赖 Python 3 刷机工具与 AI Agent Skill，替代 Windows 专属 Moto Flash Pro，支持拯救者 Y70 2026（XT2611-1）与摩托罗拉官方国际版刷机、防回滚拦截、teleu 渠道收官方 OTA 与安全回锁 Bootloader。">
+
+
+    <meta name="keywords" content="moto-global-flasher, 拯救者 Y70 2026 刷国际版, XT2611-1 刷 XT2611-3, Motorola Edge 70 Max, 摩托罗拉回锁 Bootloader, teleu OTA, macOS 刷机, AI Agent Skill">
+
+<link rel="canonical" href="https://vickwv.github.io/project/moto-global-flasher/">
+
+    
+<link rel="alternate" hreflang="zh-CN" href="https://vickwv.github.io/project/moto-global-flasher/">
+    
+<link rel="alternate" hreflang="en" href="https://vickwv.github.io/project/moto-global-flasher/en/">
+    
+<link rel="alternate" hreflang="x-default" href="https://vickwv.github.io/project/moto-global-flasher/en/">
+    
+
+
+
+
+<title>moto-global-flasher：摩托罗拉 / 联想刷官方国际版与安全回锁工具 | vickFunWorld</title>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="vickFunWorld">
+<meta property="og:title" content="moto-global-flasher：摩托罗拉 / 联想刷官方国际版与安全回锁工具 | vickFunWorld">
+
+<meta property="og:description" content="跨平台（macOS / Windows / Linux）零依赖 Python 3 刷机工具与 AI Agent Skill，替代 Windows 专属 Moto Flash Pro，支持拯救者 Y70 2026（XT2611-1）与摩托罗拉官方国际版刷机、防回滚拦截、teleu 渠道收官方 OTA 与安全回锁 Bootloader。">
+
+<meta property="og:url" content="https://vickwv.github.io/project/moto-global-flasher/">
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://vickwv.github.io/project/moto-global-flasher/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vickwv.github.io/project/moto-global-flasher/og-card.png">
+
+<meta name="twitter:title" content="moto-global-flasher：摩托罗拉 / 联想刷官方国际版与安全回锁工具 | vickFunWorld">
+
+<meta name="twitter:description" content="跨平台（macOS / Windows / Linux）零依赖 Python 3 刷机工具与 AI Agent Skill，替代 Windows 专属 Moto Flash Pro，支持拯救者 Y70 2026（XT2611-1）与摩托罗拉官方国际版刷机、防回滚拦截、teleu 渠道收官方 OTA 与安全回锁 Bootloader。">
+
+
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "moto-global-flasher",
+  "alternateName": "摩托罗拉 / 联想官方国际版线刷与安全回锁工具",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS, Windows, Linux",
+  "inLanguage": "zh-CN",
+  "softwareVersion": "2.2.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://vickwv.github.io/project/moto-global-flasher/",
+  "downloadUrl": "https://github.com/vickwv/moto-global-flasher",
+  "codeRepository": "https://github.com/vickwv/moto-global-flasher",
+  "image": "https://vickwv.github.io/project/moto-global-flasher/og-card.png",
+  "description": "跨平台（macOS / Windows / Linux）零第三方依赖的 Python 3 命令行工具与 AI Agent Skill，替代仅限 Windows 的 Moto Flash Pro，支持联想拯救者 Y70 2026（XT2611-1）及摩托罗拉机型刷入官方国际版/欧版固件、双重校验、防降级拦截、改 teleu 渠道收官方 OTA 与安全回锁 Bootloader。",
+  "author": {
+    "@type": "Person",
+    "name": "Vick",
+    "url": "https://vickwv.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "在 macOS / Windows / Linux 上把联想拯救者 Y70 2026（XT2611-1）刷成官方欧版并安全回锁",
+  "inLanguage": "zh-CN",
+  "description": "使用 moto-global-flasher 完成环境体检、官方解锁、固件完整性校验、零重启线刷、修改 teleu 渠道以接收 OTA 以及安全回锁 Bootloader。",
+  "tool": [
+    { "@type": "HowToTool", "name": "Python 3.9+" },
+    { "@type": "HowToTool", "name": "Android Platform-Tools（adb 与 fastboot）" },
+    { "@type": "HowToTool", "name": "moto-global-flasher（命令行工具或 AI Agent Skill）" }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "检查本机刷机环境",
+      "text": "运行 python3 moto_flasher.py doctor，检查 Python、adb、fastboot 版本与可用磁盘空间。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "读取机型信息并拼接官方解锁串",
+      "text": "运行 python3 moto_flasher.py check --reboot-bootloader --get-unlock-data，确认代号为 avr 且当前版本号不高于目标固件，并拿到单行解锁串。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "查询并下载官方 TELEU 欧版固件",
+      "text": "运行 python3 moto_flasher.py catalog --channel TELEU 与 download 下载不低于当前版本的官方完整包。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "解锁 Bootloader",
+      "text": "在摩托罗拉官网获取解锁码后，运行 python3 moto_flasher.py unlock --code <解锁码> 并在手机屏幕确认解锁。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "校验固件并零重启线刷",
+      "text": "运行 python3 moto_flasher.py flash --firmware ./rom/<固件>.zip，自动校验压缩包 CRC32、解压并校验 flashfile.xml 的 MD5、拦截降级，然后全程不自动开机完成线刷。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "修改 teleu 渠道、清数据并安全回锁",
+      "text": "在尚未开机进系统前运行 python3 moto_flasher.py relock --carrier teleu --reboot，写入 teleu 渠道、回读确认、清除用户数据并安全回锁 Bootloader。"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-CN",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "在 macOS 或 Linux 上能不用 Moto Flash Pro 直接刷拯救者 Y70 2026 / 摩托罗拉国际版吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。moto-global-flasher 仅依赖 Python 3 标准库和官方 adb/fastboot，原生支持 macOS、Linux 和 Windows，并自动通过 ADB_LIBUSB=1 解决 macOS 上的 usb_osx.cpp e00002c7 识别故障。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么软件渠道要改成 teleu 而不是 reteu？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "虽然 RETEU 与 TELEU 共用同一套欧版官方固件，但国行跨区刷完改成 reteu 往往收不到官方 OTA；实测写入 fastboot oem config carrier teleu 后，已顺利收到并升级 W3WWS36.65-64-4-1 安全补丁更新。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么刷完官方包后绝对不能先开机进系统再回锁？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "一旦首次进入 Android 系统，系统会在持久分区写入状态；此时再执行 oem lock 会触发底层校验失败，导致 No OS found 甚至硬砖。正确做法是刷完停留在 Fastboot 模式，直接改渠道、清数据并回锁。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "固件版本降级刷入后可以回锁吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "绝对不可以。降级回锁会触发硬件级防回滚熔断导致直接变砖。moto-global-flasher 在检测到降级时会强制要求二次确认，并且永久禁用本次刷机的回锁操作。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "怎么把 moto-global-flasher 安装成 AI Agent Skill？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在终端运行 npx skills add vickwv/moto-global-flasher 即可安装到 Claude Code、Codex、Cursor、Antigravity 或 OpenCode，直接让 AI 按安全规范协助完成刷机与回锁。"
+      }
+    }
+  ]
+}
+</script>
+
+
+
+
+
+    <link rel="icon" href="/favicon.ico">
+
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto+Mono&display=swap');
+</style>
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/menu.js"></script>
+    
+
+
+
+
+
+
+
+
+
+
+  <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="vickFunWorld" type="application/atom+xml">
+</head>
+  <body>
+    <div class="mask-border">
+    </div>
+
+    <div class="wrapper">
+
+      <div class="header">
+  <div class="flex-container">
+    <div class="header-inner">
+      <div class="site-brand-container">
+        <a href="/">
+          
+            vickFunWorld.
+          
+        </a>
+      </div>
+      <div id="menu-btn" class="menu-btn" onclick="toggleMenu()">
+        菜单
+      </div>
+      
+      <nav class="site-nav">
+        <ul class="menu-list">
+          
+            
+              <li class="menu-item">
+                <a href="/">首页</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/archives/">归档</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/tags/">标签</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/project/">项目</a>
+              </li> 
+                   
+          
+          
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="/js/menu.js"></script>
+
+
+      <div class="main">
+        <div class="flex-container">
+          <article id="post">
+
+  
+    <div class="post-head">
+    <div class="post-info">
+        <div class="post-title">
+            
+            
+                moto-global-flasher：摩托罗拉 / 联想刷官方国际版与安全回锁工具
+            
+            
+        </div>
+        
+            <div class="lang-switch-bar" role="navigation" aria-label="语言切换">
+                <span class="lang-switch-label">语言版本：</span>
+                
+                    
+                        <span class="lang-switch-btn is-active" aria-current="page">中文版（当前）</span>
+                    
+                
+                    
+                        <a class="lang-switch-btn" href="/project/moto-global-flasher/en/">English Version</a>
+                    
+                
+            </div>
+        
+    </div>
+    <div class="h-line-primary"></div>
+</div>
+    <div class="post-content">
+    <p><code>moto-global-flasher</code> 是一个跨平台（<strong>macOS &#x2F; Windows &#x2F; Linux</strong>）、零第三方依赖的 Python 3 命令行工具与 AI Agent Skill，用来替代仅支持 Windows 的 Moto Flash Pro，安全完成摩托罗拉与联想官方底包（<code>flashfile.xml</code>）线刷、版本防回滚检查、软件渠道设置（<code>teleu</code> &#x2F; <code>retcn</code>）与安全回锁 Bootloader。</p>
+<ul>
+<li><strong>GitHub 开源仓库</strong>：<a href="https://github.com/vickwv/moto-global-flasher">https://github.com/vickwv/moto-global-flasher</a></li>
+<li><strong>完整中文刷机实测记录</strong>：<a href="/2026/12/12/legion-y70-2026-global-rom-moto-flasher/">拯救者 Y70 2026（XT2611-1）Mac 刷欧版 Edge 70 Max 国际版并安全回锁实测</a></li>
+<li><strong>返回项目总览</strong>：<a href="/project/">全部开源项目</a></li>
+</ul>
+<hr>
+<h2 id="一键安装为-AI-Agent-Skill"><a href="#一键安装为-AI-Agent-Skill" class="headerlink" title="一键安装为 AI Agent Skill"></a>一键安装为 AI Agent Skill</h2><p>如果你使用 Claude Code、Codex、Cursor、Antigravity 或 OpenCode，直接执行下面一行命令即可安装技能，后续可以直接让 AI 按防变砖规则帮你完成环境体检、拼解锁串、校验固件、线刷与回锁：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx skills add vickwv/moto-global-flasher</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="核心安全机制"><a href="#核心安全机制" class="headerlink" title="核心安全机制"></a>核心安全机制</h2><ol>
+<li><strong>前置环境一键体检（<code>doctor</code>）</strong>：开刷前自动检测 Python、<code>adb</code>、<code>fastboot</code> 版本及磁盘剩余空间，避免刷到一半因为工具太老或空间不足中断。</li>
+<li><strong>双层完整性校验（CRC32 + MD5）</strong>：先校验官方固件压缩包全部条目的 CRC32，解压后再按 <code>flashfile.xml</code> 逐一核对每个镜像文件的 MD5，防止坏包刷入。</li>
+<li><strong>防降级熔断拦截（Anti-Rollback）</strong>：自动对比手机当前版本与目标固件版本。检测到同大版本小号降级或跨大版本降级时，强制要求二次确认，并且<strong>永久禁止该次刷机回锁 Bootloader</strong>。</li>
+<li><strong>零重启安全刷机</strong>：解析 <code>flashfile.xml</code> 并按严格顺序在固件目录内执行，自动保留 <code>oem fb_mode_clear</code> 清除刷机标记，但绝不提前执行 <code>reboot</code> 进入系统，把回锁前的安全窗口锁死。</li>
+<li><strong>macOS 自动修复断连</strong>：遇到 macOS 上常见的 <code>usb_osx.cpp:168 (e00002c7)</code> 导致 <code>adb devices</code> 为空时，自动回退 <code>ADB_LIBUSB=1</code> 连接。</li>
+<li><strong>按设备序列号隔离状态</strong>：自动记录每台设备的刷机状态与防回滚标记，执行 <code>relock</code> 前强制检查是否已完成校验与刷机，且绝不自动重启前漏写 <code>teleu</code> 渠道。</li>
+</ol>
+<hr>
+<h2 id="6-步标准刷机与回锁流程"><a href="#6-步标准刷机与回锁流程" class="headerlink" title="6 步标准刷机与回锁流程"></a>6 步标准刷机与回锁流程</h2><p>克隆仓库后，在终端按顺序执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/vickwv/moto-global-flasher.git</span><br><span class="line"><span class="built_in">cd</span> moto-global-flasher</span><br><span class="line"></span><br><span class="line"><span class="comment"># 0. 检查本机前置工具与磁盘空间</span></span><br><span class="line">python3 moto_flasher.py doctor</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. 无损读取机型、当前版本，并自动拼接单行官方解锁串</span></span><br><span class="line">python3 moto_flasher.py check --reboot-bootloader --get-unlock-data</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 查询官方 TELEU 欧版固件并支持断点续传下载</span></span><br><span class="line">python3 moto_flasher.py catalog --channel TELEU</span><br><span class="line">python3 moto_flasher.py download --url <span class="string">&quot;&lt;官方固件ZIP链接&gt;&quot;</span> --output-dir ./rom</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 使用摩托罗拉官网邮件发来的解锁码解锁（需在手机屏幕按按键确认）</span></span><br><span class="line">python3 moto_flasher.py unlock --code &lt;官网解锁码&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 防回滚检查 + CRC32/MD5 双重校验 + 零重启全量线刷</span></span><br><span class="line">python3 moto_flasher.py flash --firmware ./rom/&lt;固件文件名&gt;.zip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. 在不进系统的情况下写入 teleu 渠道、回读确认、清数据并安全回锁</span></span><br><span class="line">python3 moto_flasher.py relock --carrier teleu --reboot</span><br><span class="line"></span><br><span class="line"><span class="comment"># 6. 开机进桌面并打开 USB 调试后，一键验证最终状态</span></span><br><span class="line">python3 moto_flasher.py post-check --expected-carrier teleu</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="真机实测验收结果"><a href="#真机实测验收结果" class="headerlink" title="真机实测验收结果"></a>真机实测验收结果</h2><p>已在国行 <strong>联想拯救者 Y70 2026（<code>XT2611-1</code>，代号 <code>avr</code>）</strong> 在 macOS 上全程实测刷入官方欧版 <strong>Motorola Edge 70 Max（<code>XT2611-3</code>）</strong> 并安全回锁，且已实测收到并安装官方 OTA 更新：</p>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>刷机前（国行）</th>
+<th>刷机回锁 + 官方 OTA 后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>机型识别</td>
+<td>拯救者手机 Y70 新一代 (<code>XT2611-1</code>)</td>
+<td><code>motorola edge 70 max</code> (<code>avr_g</code>)</td>
+</tr>
+<tr>
+<td>系统版本</td>
+<td>Android 16 &#x2F; <code>W3WWL36.65-48-7</code>（2026-07-01）</td>
+<td><code>W3WW36.65-64-4</code> → 实测 OTA 至 <code>W3WWS36.65-64-4-1</code>（2026-10-01）</td>
+</tr>
+<tr>
+<td>软件渠道 (<code>ro.carrier</code>)</td>
+<td><code>cmcc</code></td>
+<td><code>teleu</code></td>
+</tr>
+<tr>
+<td>启动校验 (<code>verifiedbootstate</code>)</td>
+<td><code>green</code></td>
+<td><code>green</code></td>
+</tr>
+<tr>
+<td>锁机状态</td>
+<td>已锁定</td>
+<td><code>flash.locked=1</code> &#x2F; <code>vbmeta=locked</code></td>
+</tr>
+<tr>
+<td>日常功能</td>
+<td>国行系统</td>
+<td>Google Play 已认证、银行应用正常、旁路充电保留、Android Auto 正常</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="4-条绝不能踩的变砖红线"><a href="#4-条绝不能踩的变砖红线" class="headerlink" title="4 条绝不能踩的变砖红线"></a>4 条绝不能踩的变砖红线</h2><ol>
+<li><strong>打算回锁时，刷完固件绝对不要先开机进系统</strong>：进一次桌面会在持久分区写入运行状态，回头再回锁会触发底层校验失败，出现 <code>No OS found</code> 甚至硬砖。正确顺序是刷完留在 Fastboot，直接改渠道、清数据、回锁。</li>
+<li><strong>绝对不要降级刷机后再回锁</strong>：不仅 Android 17 不能降回 16，同为 Android 16 时，当前 <code>W3WWL36.65-48-7</code> 也不能刷更老的 <code>W3WW36.65-25-3-4</code>，降级回锁会直接触发硬件防回滚熔断。</li>
+<li><strong>软件渠道请写 <code>teleu</code>，不要写 <code>reteu</code></strong>：两套渠道共用同一份欧版官方镜像，但国行跨区改 <code>reteu</code> 往往刷不到系统更新；实测改 <code>teleu</code> 后可以正常接收官方 OTA。</li>
+<li><strong>必须使用官方原版完整包，不要刷改包再回锁</strong>：回锁前如果刷过第三方 Recovery、Root 或改过的镜像，直接回锁会导致无法启动。</li>
+</ol>
+<hr>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><h3 id="在-macOS-或-Linux-上能不用-Moto-Flash-Pro-直接刷国际版吗？"><a href="#在-macOS-或-Linux-上能不用-Moto-Flash-Pro-直接刷国际版吗？" class="headerlink" title="在 macOS 或 Linux 上能不用 Moto Flash Pro 直接刷国际版吗？"></a>在 macOS 或 Linux 上能不用 Moto Flash Pro 直接刷国际版吗？</h3><p>可以。<code>moto-global-flasher</code> 只依赖 Python 3 标准库和官方 <code>adb</code> &#x2F; <code>fastboot</code>，原生支持 macOS、Linux 和 Windows，并会自动用 <code>ADB_LIBUSB=1</code> 修复 macOS 上常见的 <code>usb_osx.cpp:168 (e00002c7)</code> 设备不识别问题。</p>
+<h3 id="为什么软件渠道要改成-teleu-而不是-reteu？"><a href="#为什么软件渠道要改成-teleu-而不是-reteu？" class="headerlink" title="为什么软件渠道要改成 teleu 而不是 reteu？"></a>为什么软件渠道要改成 <code>teleu</code> 而不是 <code>reteu</code>？</h3><p>虽然 <code>RETEU</code> 和 <code>TELEU</code> 共用同一份官方欧版固件，但大量国行跨区用户反馈改成 <code>reteu</code> 后一直检测不到系统更新。实测执行 <code>fastboot oem config carrier teleu</code> 并回锁后，已经顺利收到并升级了官方 10 月安全补丁（<code>W3WWS36.65-64-4-1</code>）。</p>
+<h3 id="为什么刷完底包后不能先进系统体验一下再决定要不要回锁？"><a href="#为什么刷完底包后不能先进系统体验一下再决定要不要回锁？" class="headerlink" title="为什么刷完底包后不能先进系统体验一下再决定要不要回锁？"></a>为什么刷完底包后不能先进系统体验一下再决定要不要回锁？</h3><p>只要开过一次机，系统分区与持久状态就会发生变化；之后如果直接去执行 <code>fastboot oem lock</code>，会触发开机安全校验不通过。如果先进了系统又想回锁，必须重新完整线刷一遍同版本或更高版本的官方包，并在刷完不进系统的状态下直接回锁。</p>
+<h3 id="这个工具只支持拯救者-Y70-2026-吗？其他摩托罗拉机型能用吗？"><a href="#这个工具只支持拯救者-Y70-2026-吗？其他摩托罗拉机型能用吗？" class="headerlink" title="这个工具只支持拯救者 Y70 2026 吗？其他摩托罗拉机型能用吗？"></a>这个工具只支持拯救者 Y70 2026 吗？其他摩托罗拉机型能用吗？</h3><p>核心的 <code>flashfile.xml</code> 解析、校验、零重启线刷、防回滚检查和回锁流程通用于所有官方 <code>flashfile.xml</code> 线刷格式的摩托罗拉 &#x2F; 联想机型；不过不同机型的 OTA 渠道名称与解锁政策可能不同，建议先执行 <code>check</code> 确认机型代号与官方固件对应关系后再操作。</p>
+<h3 id="遇到问题或想反馈已验证机型去哪里留言？"><a href="#遇到问题或想反馈已验证机型去哪里留言？" class="headerlink" title="遇到问题或想反馈已验证机型去哪里留言？"></a>遇到问题或想反馈已验证机型去哪里留言？</h3><p>可以直接在本页底部评论区留言，或者前往 GitHub 仓库提交反馈：<a href="https://github.com/vickwv/moto-global-flasher/issues/new/choose">提交实测机型报告 &#x2F; 问题反馈</a>。</p>
+<hr>
+<h2 id="致谢"><a href="#致谢" class="headerlink" title="致谢"></a>致谢</h2><p>特别感谢 YouTube 博主 <a href="https://www.youtube.com/watch?v=dHgfbxHqV6E">Martheus (<code>@cmartheus</code>)</a> 分享的原始实测视频教程、防变砖经验以及 <code>teleu</code> 渠道 OTA 验证思路。</p>
+
+</div> 
+
+<script>
+    window.onload = detectors();
+</script>
+    
+      <div class="post-comment">
+
+    
+        <div class="comment-section-header">
+            <div class="h-line-secondary"></div>
+            <h2 class="comment-section-title">评论与留言</h2>
+        </div>
+        <div id="utterances-container">
+            <script src="https://utteranc.es/client.js"
+                    repo="vickwv/vickwv.github.io"
+                    issue-term="pathname"
+                    label="comment"
+                    theme="github-light"
+                    crossorigin="anonymous"
+                    async>
+            </script>
+        </div>
+    
+
+     
+
+     
+    
+    
+
+</div>
+    
+  
+</article>
+        </div>
+      </div>
+      
+      <div class="footer">
+    <div class="flex-container">
+        <div class="footer-text">
+            
+            
+            
+                Powered by <a href="https://hexo.io/">Hexo</a> & <a href="https://github.com/zoeingwingkei/frame/">Frame</a>
+                
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    
+    
+
+  </body>
+</html>

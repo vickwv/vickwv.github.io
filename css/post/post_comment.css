@@ -1,6 +1,15 @@
 .post-comment {
   margin-top: $margin-primary;
 }
+.post-comment .comment-section-header {
+  margin-bottom: $margin-l-0;
+}
+.post-comment .comment-section-title {
+  margin-top: $margin-m-2;
+  font-size: $font-size-heading-h2;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
 .v[data-class="v"] .vsys {
   display: none !important;
 }

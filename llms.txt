@@ -1,10 +1,11 @@
-# InfinitasReset (vickwv.github.io)
+# vickFunWorld (vickwv.github.io)
 
-> Personal technical blog and open-source project portal by Vick (`vickwv`), featuring cross-platform Motorola / Lenovo Global ROM flashing tools, AI Agent Skills, and backend systems notes.
+> Personal technical blog and open-source project portal by Vick (`vickwv`), featuring cross-platform Motorola / Lenovo Global ROM flashing tools, AI Agent Skills, and engineering notes.
 
 ## Featured Open-Source Project & AI Agent Skill
 
-- **moto-global-flasher Documentation**: https://vickwv.github.io/moto-global-flasher/
+- **moto-global-flasher Documentation (English)**: https://vickwv.github.io/project/moto-global-flasher/en/
+- **moto-global-flasher Documentation (Chinese)**: https://vickwv.github.io/project/moto-global-flasher/
 - **GitHub Repository**: https://github.com/vickwv/moto-global-flasher
 - **Install AI Agent Skill** (Claude Code, Codex, Cursor, Antigravity, OpenCode): `npx skills add vickwv/moto-global-flasher`
 - **Detailed Chinese Case Study (Legion Y70 2026 -> Motorola Edge 70 Max on macOS)**: https://vickwv.github.io/2026/12/12/legion-y70-2026-global-rom-moto-flasher/
