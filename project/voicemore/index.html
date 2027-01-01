@@ -11,10 +11,10 @@
 
 
 
-    <meta name="description" content="VoiceMore 是一款轻若无物的安卓离线语音输入应用，无需替换系统键盘，支持 5 大端侧语音模型（含 Cohere 2 Nano 与 35 MB TinyASR 原生真流式）、GTCRN 降噪、本地 CAM++ 声纹锁、零剪贴板直写与可选云端 AI 润色。">
+    <meta name="description" content="VoiceMore 是一款隐私优先、轻若无物的安卓离线语音输入应用，搭载 Cohere / Qwen3-ASR / TinyASR 等本地语音大模型，录音与声纹全程留在手机本地、不上传云端、零剪贴板直写，无需替换系统键盘。">
 
 
-    <meta name="keywords" content="VoiceMore, Android 语音输入, 离线语音识别, 悬浮球听写, sherpa-onnx, TinyASR, Cohere Transcribe, Qwen3-ASR, 声纹识别, CAM++, GTCRN 降噪">
+    <meta name="keywords" content="VoiceMore, Android 语音输入, 隐私优先, 本地语音大模型, 离线语音识别, 悬浮球听写, sherpa-onnx, TinyASR, Cohere Transcribe, Qwen3-ASR, 声纹识别, CAM++, GTCRN 降噪">
 
 <link rel="canonical" href="https://vickwv.github.io/project/voicemore/">
 
@@ -27,7 +27,7 @@
 <meta property="og:site_name" content="vickFunWorld">
 <meta property="og:title" content="VoiceMore：轻若无物的安卓离线语音输入 | vickFunWorld">
 
-<meta property="og:description" content="VoiceMore 是一款轻若无物的安卓离线语音输入应用，无需替换系统键盘，支持 5 大端侧语音模型（含 Cohere 2 Nano 与 35 MB TinyASR 原生真流式）、GTCRN 降噪、本地 CAM++ 声纹锁、零剪贴板直写与可选云端 AI 润色。">
+<meta property="og:description" content="VoiceMore 是一款隐私优先、轻若无物的安卓离线语音输入应用，搭载 Cohere / Qwen3-ASR / TinyASR 等本地语音大模型，录音与声纹全程留在手机本地、不上传云端、零剪贴板直写，无需替换系统键盘。">
 
 <meta property="og:url" content="https://vickwv.github.io/project/voicemore/">
 <meta property="og:locale" content="zh_CN">
@@ -36,7 +36,7 @@
 
 <meta name="twitter:title" content="VoiceMore：轻若无物的安卓离线语音输入 | vickFunWorld">
 
-<meta name="twitter:description" content="VoiceMore 是一款轻若无物的安卓离线语音输入应用，无需替换系统键盘，支持 5 大端侧语音模型（含 Cohere 2 Nano 与 35 MB TinyASR 原生真流式）、GTCRN 降噪、本地 CAM++ 声纹锁、零剪贴板直写与可选云端 AI 润色。">
+<meta name="twitter:description" content="VoiceMore 是一款隐私优先、轻若无物的安卓离线语音输入应用，搭载 Cohere / Qwen3-ASR / TinyASR 等本地语音大模型，录音与声纹全程留在手机本地、不上传云端、零剪贴板直写，无需替换系统键盘。">
 
 
 
@@ -152,7 +152,7 @@
     <div class="h-line-primary"></div>
 </div>
     <div class="post-content">
-    <p><strong>VoiceMore</strong> 是一款面向现代 64 位 Android 手机（<code>arm64-v8a</code>，Android 8.0+，原生兼容高通骁龙、联发科天玑、麒麟、猎户座、Google Tensor 等芯片）的<strong>轻若无物的安卓离线语音输入</strong>。无需替换你习惯的系统输入法，以 Nothing OS 极简声学圆盘轻巧悬浮于任意应用之上，在设备本地完成低延迟语音转文字，并直接写入目标输入框。</p>
+    <p><strong>VoiceMore</strong> 是一款面向现代 64 位 Android 手机（<code>arm64-v8a</code>，Android 8.0+，原生兼容高通骁龙、联发科天玑、麒麟、猎户座、Google Tensor 等芯片）的<strong>隐私优先、轻若无物的安卓离线语音输入</strong>。无需替换你习惯的系统输入法，搭载 <strong>Cohere &#x2F; Qwen3-ASR &#x2F; TinyASR</strong> 等本地语音大模型，在手机端侧离线完成低延迟转写，并直接写入目标输入框。</p>
 <p style="margin:16px 0 18px;">
   <a href="https://drive.google.com/file/d/1ee2Q_enKKxnRK_eQNDLm4PPhwZVlg24X/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:#111111;color:#ffffff;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid #111111;">
     <span style="width:8px;height:8px;border-radius:50%;background:#D71921;display:inline-block;"></span>
@@ -175,6 +175,13 @@
   <img src="/project/voicemore/screenshots/settings-cleanup.png" alt="本地文本清理与云端 AI 润色" style="width:185px;flex:0 0 auto;border-radius:14px;border:1px solid #e5e5e5;" />
 </div>
 
+<hr>
+<h2 id="隐私优先设计"><a href="#隐私优先设计" class="headerlink" title="隐私优先设计"></a>隐私优先设计</h2><ul>
+<li><strong>录音不出手机</strong>：所有语音转写均在本地语音大模型上离线运行，断网环境照常使用，音频永不上传云端。</li>
+<li><strong>声纹本地私密存储</strong>：CAM++ 声纹特征向量仅保存在应用私有目录，卸载即销毁，不上传任何服务器。</li>
+<li><strong>零剪贴板残留</strong>：全程通过无障碍 <code>ACTION_SET_TEXT</code> 直接写入目标输入框，绝不自动写入系统剪贴板，避免被其他应用读取，也消除 Android 13+ 剪贴板弹窗。</li>
+<li><strong>云端润色默认关闭、自带 Key 直连</strong>：只有当你主动填入自己的 API Key 并手动开启云端润色时，才会将转写后的文字直连发往你指定的模型服务商，不经过任何第三方中转服务器。</li>
+</ul>
 <hr>
 <h2 id="核心特性一览"><a href="#核心特性一览" class="headerlink" title="核心特性一览"></a>核心特性一览</h2><h3 id="1-悬浮声学圆盘-·-零剪贴板直写"><a href="#1-悬浮声学圆盘-·-零剪贴板直写" class="headerlink" title="1. 悬浮声学圆盘 · 零剪贴板直写"></a>1. 悬浮声学圆盘 · 零剪贴板直写</h3><ul>
 <li><strong>不抢焦点、不换键盘</strong>：基于 <code>TYPE_APPLICATION_OVERLAY</code>（<code>FLAG_NOT_FOCUSABLE</code>）+ 无障碍直写，保留微信输入法、Gboard、搜狗等任意原键盘。</li>

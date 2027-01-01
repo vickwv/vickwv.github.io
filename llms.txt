@@ -4,12 +4,12 @@
 
 ## Featured Open-Source Projects & AI Agent Skills
 
-### VoiceMore (轻若无物的安卓离线语音输入 / Weightless Offline Android Voice Input)
+### VoiceMore (隐私优先、轻若无物的安卓离线语音输入 / Privacy-First Offline Android Voice Input)
 
 - **VoiceMore Project Page (Chinese)**: https://vickwv.github.io/project/voicemore/
 - **VoiceMore Release Article (Chinese)**: https://vickwv.github.io/2027/01/01/voicemore-android-offline-voice-dictation/
 - **APK Download (v1.0.0, arm64-v8a, Google Drive)**: https://drive.google.com/file/d/1ee2Q_enKKxnRK_eQNDLm4PPhwZVlg24X/view?usp=sharing
-- **Highlights**: Offline-first Android (`arm64-v8a`) floating acoustic disc dictation without replacing the system keyboard; zero-clipboard `ACTION_SET_TEXT` direct injection; side-edge tuck with auto-pause; 5 on-device ASR engines (Cohere 2 Nano, 35 MB TinyASR native incremental streaming with hotwords, X-ASR streaming, SenseVoice Small, Qwen3-ASR 0.6B with hotwords); delay-aligned attenuation-capped GTCRN denoiser; on-device CAM++ speaker voiceprint lock; Smart Turn v3.2; deterministic local text cleanup (filler removal, chat trailing-period stripping, voice commands); optional OpenAI-compatible remote LLM polishing; bilingual Chinese/English UI.
+- **Highlights**: Privacy-first, offline Android (`arm64-v8a`) floating acoustic disc voice input running on-device speech foundation models (Cohere 2 Nano, Qwen3-ASR 0.6B, 35 MB TinyASR native incremental streaming with hotwords, X-ASR streaming, SenseVoice Small); zero audio upload, zero voiceprint upload, zero-clipboard `ACTION_SET_TEXT` direct injection; side-edge tuck with auto-pause; delay-aligned attenuation-capped GTCRN denoiser; on-device CAM++ speaker voiceprint lock; Smart Turn v3.2; deterministic local text cleanup; optional BYOK OpenAI-compatible remote LLM polishing (off by default); bilingual Chinese/English UI.
 
 ### moto-global-flasher (Motorola / Lenovo Global ROM Flasher & AI Agent Skill)
 
