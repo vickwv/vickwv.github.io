@@ -4,7 +4,7 @@
 
 ## Featured Open-Source Projects & AI Agent Skills
 
-### VoiceMore (Android Offline Floating-Orb Voice Dictation)
+### VoiceMore (轻若无物的安卓离线语音输入 / Weightless Offline Android Voice Input)
 
 - **VoiceMore Project Page (Chinese)**: https://vickwv.github.io/project/voicemore/
 - **VoiceMore Release Article (Chinese)**: https://vickwv.github.io/2027/01/01/voicemore-android-offline-voice-dictation/
