@@ -2,7 +2,16 @@
 
 > Personal technical blog and open-source project portal by Vick (`vickwv`), featuring cross-platform Motorola / Lenovo Global ROM flashing tools, AI Agent Skills, and engineering notes.
 
-## Featured Open-Source Project & AI Agent Skill
+## Featured Open-Source Projects & AI Agent Skills
+
+### VoiceMore (Android Offline Floating-Orb Voice Dictation)
+
+- **VoiceMore Project Page (Chinese)**: https://vickwv.github.io/project/voicemore/
+- **VoiceMore Release Article (Chinese)**: https://vickwv.github.io/2027/01/01/voicemore-android-offline-voice-dictation/
+- **GitHub Repository**: https://github.com/vickwv/VoiceMore
+- **Highlights**: Offline-first Android (`arm64-v8a`) floating acoustic disc dictation without replacing the system keyboard; zero-clipboard `ACTION_SET_TEXT` direct injection; side-edge tuck with auto-pause; 5 on-device ASR engines (Cohere 2 Nano, 35 MB TinyASR native incremental streaming with hotwords, X-ASR streaming, SenseVoice Small, Qwen3-ASR 0.6B with hotwords); delay-aligned attenuation-capped GTCRN denoiser; on-device CAM++ speaker voiceprint lock; Smart Turn v3.2; deterministic local text cleanup (filler removal, chat trailing-period stripping, voice commands); optional OpenAI-compatible remote LLM polishing; bilingual Chinese/English UI.
+
+### moto-global-flasher (Motorola / Lenovo Global ROM Flasher & AI Agent Skill)
 
 - **moto-global-flasher Documentation (English)**: https://vickwv.github.io/project/moto-global-flasher/en/
 - **moto-global-flasher Documentation (Chinese)**: https://vickwv.github.io/project/moto-global-flasher/

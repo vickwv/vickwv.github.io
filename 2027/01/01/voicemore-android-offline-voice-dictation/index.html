@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+
+    <meta name="author" content="Vick">
+
+
+
+    <meta name="description" content="VoiceMore 是一款离线优先的 Android 悬浮球语音听写工具，无需替换系统键盘，集成 5 大端侧语音模型（Cohere 2 Nano、TinyASR 35MB 原生真流式、X-ASR、SenseVoice、Qwen3-ASR）、GTCRN 神经降噪、本地 CAM++ 声纹锁与可选云端 AI 润色。">
+
+
+<link rel="canonical" href="https://vickwv.github.io/2027/01/01/voicemore-android-offline-voice-dictation/">
+
+
+
+
+<title>VoiceMore：开源安卓端侧悬浮球语音输入工具（离线多引擎、本地声纹锁、零剪贴板直写） | vickFunWorld</title>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="vickFunWorld">
+<meta property="og:title" content="VoiceMore：开源安卓端侧悬浮球语音输入工具（离线多引擎、本地声纹锁、零剪贴板直写） | vickFunWorld">
+
+<meta property="og:description" content="VoiceMore 是一款离线优先的 Android 悬浮球语音听写工具，无需替换系统键盘，集成 5 大端侧语音模型（Cohere 2 Nano、TinyASR 35MB 原生真流式、X-ASR、SenseVoice、Qwen3-ASR）、GTCRN 神经降噪、本地 CAM++ 声纹锁与可选云端 AI 润色。">
+
+<meta property="og:url" content="https://vickwv.github.io/2027/01/01/voicemore-android-offline-voice-dictation/">
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:card" content="summary">
+
+<meta name="twitter:title" content="VoiceMore：开源安卓端侧悬浮球语音输入工具（离线多引擎、本地声纹锁、零剪贴板直写） | vickFunWorld">
+
+<meta name="twitter:description" content="VoiceMore 是一款离线优先的 Android 悬浮球语音听写工具，无需替换系统键盘，集成 5 大端侧语音模型（Cohere 2 Nano、TinyASR 35MB 原生真流式、X-ASR、SenseVoice、Qwen3-ASR）、GTCRN 神经降噪、本地 CAM++ 声纹锁与可选云端 AI 润色。">
+
+
+
+
+
+
+    <link rel="icon" href="/favicon.ico">
+
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto+Mono&display=swap');
+</style>
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/menu.js"></script>
+    
+
+
+
+
+
+
+
+
+
+
+  <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="vickFunWorld" type="application/atom+xml">
+</head>
+  <body>
+    <div class="mask-border">
+    </div>
+
+    <div class="wrapper">
+
+      <div class="header">
+  <div class="flex-container">
+    <div class="header-inner">
+      <div class="site-brand-container">
+        <a href="/">
+          
+            vickFunWorld.
+          
+        </a>
+      </div>
+      <div id="menu-btn" class="menu-btn" onclick="toggleMenu()">
+        菜单
+      </div>
+      
+      <nav class="site-nav">
+        <ul class="menu-list">
+          
+            
+              <li class="menu-item">
+                <a href="/">首页</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/archives/">Blog</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/tags/">标签</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/project/">项目</a>
+              </li> 
+                   
+          
+          
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="/js/menu.js"></script>
+
+
+      <div class="main">
+        <div class="flex-container">
+          <article id="post">
+
+  
+    <div class="post-head">
+    <div class="post-info">
+        <div class="tag-list">
+            
+                
+                    <span class="post-tag">
+                        <a href="/tags/VoiceMore/">
+                            VoiceMore
+                        </a>
+                    </span>    
+                
+                    <span class="post-tag">
+                        <a href="/tags/Android/">
+                            Android
+                        </a>
+                    </span>    
+                
+                    <span class="post-tag">
+                        <a href="/tags/%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB/">
+                            语音识别
+                        </a>
+                    </span>    
+                
+                    <span class="post-tag">
+                        <a href="/tags/%E7%AB%AF%E4%BE%A7-AI/">
+                            端侧 AI
+                        </a>
+                    </span>    
+                
+                    <span class="post-tag">
+                        <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
+                            开源工具
+                        </a>
+                    </span>    
+                           
+            
+        </div>
+        <div class="post-title">
+            
+            
+                VoiceMore：开源安卓端侧悬浮球语音输入工具（离线多引擎、本地声纹锁、零剪贴板直写）
+            
+            
+        </div>
+        <span class="post-date">
+            1月 1, 2027
+        </span>
+    </div>
+    <div class="post-img">
+        
+            <div class="h-line-primary"></div>
+              
+    </div>
+</div>
+    <div class="post-content">
+    <p>日常在手机上用语音输入时，传统方案往往有几个让人难受的痛点：要么必须<strong>替换整个系统输入法</strong>，放弃自己顺手的键盘；要么完全依赖云端，弱网延迟高、隐私不可控；要么在嘈杂环境或旁边放电视时把别人的声音全录进去；还有的悬浮工具每次输入都会疯狂往剪贴板里写字，系统不停弹“已复制到剪贴板”。</p>
+<p>为此，我做了一款面向日常高频使用的开源 Android 端侧语音输入工具 —— <strong><a href="/project/voicemore/">VoiceMore</a></strong>（GitHub：<a href="https://github.com/vickwv/VoiceMore">vickwv&#x2F;VoiceMore</a>）。</p>
+<p>它的定位很简单：<strong>不接管键盘、离线秒出字、只听你自己的声音、说出来就能直接发。</strong></p>
+<hr>
+<h2 id="一、核心设计：不换键盘的悬浮声学圆盘"><a href="#一、核心设计：不换键盘的悬浮声学圆盘" class="headerlink" title="一、核心设计：不换键盘的悬浮声学圆盘"></a>一、核心设计：不换键盘的悬浮声学圆盘</h2><p>VoiceMore 采用 <strong>Nothing OS 极简硬件美学</strong>，界面只有干净的黑白灰与克制的标志性红点，悬浮球是一枚低存在感的黑曜石声学圆盘，直接叠加在微信、飞书、浏览器、备忘录等任意 App 上方，保留你习惯的微信输入法、Gboard 或搜狗键盘。</p>
+<ul>
+<li><strong>4 种触发手势自由切换</strong>：<ul>
+<li><strong>自动上屏（默认）</strong>：点一下开始说，停顿后通过语义判停自动写入；</li>
+<li><strong>免按连说</strong>：点一次即可连续说多句，每停顿一句自动上屏，支持配置无说话自动休眠与锁屏自动暂停；</li>
+<li><strong>按住说话</strong>：长按说、松手即写；</li>
+<li><strong>点按开关</strong>：点一下开始、再点一下结束。</li>
+</ul>
+</li>
+<li><strong>侧边隐藏 + 自动暂停识别</strong>：把悬浮球往左&#x2F;右屏幕边缘一拖，就会收进侧边变成一条极窄的「白·红·白」三点拉条，几乎零遮挡；<strong>收进侧边会自动立刻暂停正在进行的语音识别</strong>，向内一拉或轻点即可弹回（且做了系统侧滑返回防冲突）。</li>
+<li><strong>零剪贴板直写</strong>：全程通过无障碍 <code>ACTION_SET_TEXT</code> 直接向输入框写入文本，<strong>绝不触碰系统剪贴板</strong>，彻底告别 Android 13+ 烦人的“已复制到剪贴板”系统弹窗。</li>
+<li><strong>贴合微信等聊天场景的细节</strong>：<ul>
+<li><strong>自动唤醒未聚焦输入框</strong>：刚点进微信聊天（显示“可按住 转文字”未弹键盘时）点悬浮球会自动激活输入框；</li>
+<li><strong>防提前发送重复（Send-Guard）</strong>：一边流式出草稿一边提前点“发送”时，自动放弃当轮终稿，杜绝 1 秒后再重复写入一份；</li>
+<li><strong>卫星一键撤回 &amp; 重启自动恢复</strong>：每次上屏后悬浮球旁提供快捷撤回按钮；应用更新或重启后自动恢复悬浮球状态。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="二、5-大端侧离线模型按需下载（支持原生真流式与热词）"><a href="#二、5-大端侧离线模型按需下载（支持原生真流式与热词）" class="headerlink" title="二、5 大端侧离线模型按需下载（支持原生真流式与热词）"></a>二、5 大端侧离线模型按需下载（支持原生真流式与热词）</h2><p>所有核心语音识别都在手机本地 <code>arm64-v8a</code> CPU 上离线运行，音频无需上传任何服务器。模型列表精简为定位完全不重叠的 <strong>5 款主力引擎</strong>，并在列表中直接标明「支持热词」「原生真流式」等特性：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th align="right">下载体积</th>
+<th>实时方式</th>
+<th align="center">端侧热词</th>
+<th>适合场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cohere 2 Nano</strong> <em>(默认)</em></td>
+<td align="right">420 MB</td>
+<td>边说边出字 + 0 ms 投机终稿</td>
+<td align="center">—</td>
+<td>综合主力：14 语自动检测、原生去口癖、50–80 ms 极速首字</td>
+</tr>
+<tr>
+<td><strong>TinyASR 中英</strong></td>
+<td align="right"><strong>35 MB</strong></td>
+<td><strong>原生逐字真流式</strong> (<code>tinyasr_session_*</code>)</td>
+<td align="center"><strong>支持</strong></td>
+<td>极致轻巧：仅 35 MB、约 120 MB 内存，结束自动全上下文 beam&#x3D;4 精修</td>
+</tr>
+<tr>
+<td><strong>X-ASR 真流式</strong></td>
+<td align="right">168 MB</td>
+<td><strong>原生逐字真流式</strong> (Zipformer2)</td>
+<td align="center">—</td>
+<td>长句逐字平滑上屏、任意长度说完即定稿</td>
+</tr>
+<tr>
+<td><strong>SenseVoice Small</strong></td>
+<td align="right">158 MB</td>
+<td>边说边出字 + 0 ms 投机终稿</td>
+<td align="center">—</td>
+<td>极速轻量，低配机或存储紧张设备的稳健选择</td>
+</tr>
+<tr>
+<td><strong>Qwen3-ASR 0.6B</strong></td>
+<td align="right">838 MB</td>
+<td>整句高精度解码</td>
+<td align="center"><strong>支持</strong></td>
+<td>旗舰最高精度，复杂噪音与中英专有名词最稳</td>
+</tr>
+</tbody></table>
+<p>内置 <strong>Silero VAD</strong> 与 <strong>Smart Turn v3.2 语义判停模型</strong>，区分“还在思考的句中停顿”和“已经说完”，不易把长句从中间生硬截断。</p>
+<hr>
+<h2 id="三、声学前端与本地声纹锁：人多嘈杂也能只听你的声音"><a href="#三、声学前端与本地声纹锁：人多嘈杂也能只听你的声音" class="headerlink" title="三、声学前端与本地声纹锁：人多嘈杂也能只听你的声音"></a>三、声学前端与本地声纹锁：人多嘈杂也能只听你的声音</h2><p>针对地铁、街头走路、旁边放电视或音乐等复杂声学环境，VoiceMore 做了一套分层抗噪链路：</p>
+<ol>
+<li><strong>高通 + 连续 SoftAgc + 延迟对齐限幅 GTCRN 降噪</strong>：<ul>
+<li><code>100 Hz</code> 高通滤波去掉走路脚步声与低频风噪；</li>
+<li>连续 <code>SoftAgc</code> 在降噪前平滑补齐轻声电平，避免 100 ms 阶跃切碎快语速音节；</li>
+<li>集成 523 KB 实时流式 <strong>GTCRN</strong> 神经降噪模型，并采用精确对齐 STFT 帧延迟的湿干限幅（智能模式 6 dB 上限 &#x2F; 强力模式 12 dB 上限），压低环境噪音的同时保留快语速轻辅音清晰度。</li>
+</ul>
+</li>
+<li><strong>本地双语声纹锁定（CAM++）</strong>：<ul>
+<li>按需下载 27 MB <strong>阿里 3D-Speaker CAM++</strong> 声纹模型，在本地朗读 3 句即可完成机主声纹建档（声纹向量仅存应用私有目录，永不上传）。</li>
+<li>声纹校验走独立的 <strong>100% 纯降噪人声分支</strong>，具备 <strong>写草稿前 0.8 秒前置预检</strong>（非本人直接静默拦截，不会“先出字再撤回”）和 <strong>短句自动放宽</strong>（“好的 &#x2F; 收到”不误拦），实测旁边放歌或看电视时能稳定过滤他人声音。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="四、本地零延迟文本清理-可选云端-AI-润色"><a href="#四、本地零延迟文本清理-可选云端-AI-润色" class="headerlink" title="四、本地零延迟文本清理 + 可选云端 AI 润色"></a>四、本地零延迟文本清理 + 可选云端 AI 润色</h2><p>即使完全不配 API Key 纯离线使用，内置的确定性 <strong>「文本清理」</strong> 也能让结果开箱即发：</p>
+<ul>
+<li><strong>去除口头禅与语气词</strong>：自动过滤句首句尾的“嗯、啊、那个、就是、um”等口癖，正常词语不受影响；</li>
+<li><strong>聊天去掉句末句号</strong>：一键开启后自动去掉结尾的 <code>。</code>（如“马上到。”→“马上到”），微信聊天更自然，同时保留问号 <code>？</code> 和感叹号 <code>！</code>；</li>
+<li><strong>语音排版与撤回指令</strong>：口述“换行 &#x2F; 另起一段”自动分段，说“撤回上一句”立刻撤销刚写入的内容；</li>
+<li><strong>个人专属词库</strong>：支持手动添加或导入 <code>.txt / .csv / .md / .json</code> 词库（<code>Qwen3-ASR</code> 与 <code>TinyASR</code> 支持端侧解码原生热词偏置，其他模型支持本地英文大小写校正与云端润色注入）。</li>
+</ul>
+<p>如果你希望把口语直接整理成书面表达，也可以在设置里按需开启 <strong>「云端 AI 润色」</strong>：</p>
+<ul>
+<li>兼容任意 OpenAI Chat Completions 接口，内置 <strong>DeepSeek（默认 <code>deepseek-flash</code>）&#x2F; 阿里 &#x2F; 火山 &#x2F; OpenAI &#x2F; 硅基流动 &#x2F; OpenAI 兼容</strong> 预设；</li>
+<li>每个服务商的 API Key、Base URL 与模型<strong>相互独立隔离</strong>，支持在线拉取模型列表；</li>
+<li>支持 <strong>按应用自动适配语气</strong>（微信自然口语、飞书&#x2F;邮件职场专业、终端技术风格，或完全自定义提示词）与 <strong>选中文本语音改写（Speak-to-Edit）</strong>。</li>
+</ul>
+<hr>
+<h2 id="五、开源地址与项目主页"><a href="#五、开源地址与项目主页" class="headerlink" title="五、开源地址与项目主页"></a>五、开源地址与项目主页</h2><p>VoiceMore 采用 <strong>Apache-2.0</strong> 协议开源，支持 <strong>简体中文 &#x2F; English &#x2F; 跟随系统</strong> 实时 0 ms 切换与 <strong>浅色 &#x2F; OLED 纯黑 &#x2F; 跟随系统</strong> 主题：</p>
+<ul>
+<li><strong>VoiceMore 官网介绍页</strong>：<a href="/project/voicemore/">https://vickwv.github.io/project/voicemore/</a></li>
+<li><strong>GitHub 源码仓库</strong>：<a href="https://github.com/vickwv/VoiceMore">https://github.com/vickwv/VoiceMore</a></li>
+<li><strong>项目总览</strong>：<a href="/project/">全部开源项目</a></li>
+</ul>
+<p>欢迎 Star、提 Issue 或直接下载源码自行编译体验！</p>
+
+</div> 
+
+<script>
+    window.onload = detectors();
+</script>
+    <div class="post-footer">
+    <div class="h-line-primary"></div>
+    <nav class="post-nav">
+        <div class="prev-item">
+           
+        </div>
+        <div class="next-item">
+            
+                <div class="icon arrow-right"></div>
+                <div class="post-link">
+                  <a href="/2026/12/12/legion-y70-2026-global-rom-moto-flasher/">Next</a>  
+                </div>  
+            
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="post-comment">
+
+    
+        <div class="comment-section-header">
+            <div class="h-line-secondary"></div>
+            <h2 class="comment-section-title">评论与留言</h2>
+        </div>
+        <div id="utterances-container">
+            <script src="https://utteranc.es/client.js"
+                    repo="vickwv/vickwv.github.io"
+                    issue-term="pathname"
+                    label="comment"
+                    theme="github-light"
+                    crossorigin="anonymous"
+                    async>
+            </script>
+        </div>
+    
+
+     
+
+     
+    
+    
+
+</div>
+     
+  
+</article>
+        </div>
+      </div>
+      
+      <div class="footer">
+    <div class="flex-container">
+        <div class="footer-text">
+            
+            
+            
+                Powered by <a href="https://hexo.io/">Hexo</a> & <a href="https://github.com/zoeingwingkei/frame/">Frame</a>
+                
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    
+    
+
+  </body>
+</html>
