@@ -19,11 +19,11 @@
 
 
 
-<title>VoiceMore：开源安卓端侧悬浮球语音输入工具（离线多引擎、本地声纹锁、零剪贴板直写） | vickFunWorld</title>
+<title>VoiceMore：安卓端侧悬浮球语音输入工具（离线多引擎、本地声纹锁、零剪贴板直写） | vickFunWorld</title>
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="vickFunWorld">
-<meta property="og:title" content="VoiceMore：开源安卓端侧悬浮球语音输入工具（离线多引擎、本地声纹锁、零剪贴板直写） | vickFunWorld">
+<meta property="og:title" content="VoiceMore：安卓端侧悬浮球语音输入工具（离线多引擎、本地声纹锁、零剪贴板直写） | vickFunWorld">
 
 <meta property="og:description" content="VoiceMore 是一款离线优先的 Android 悬浮球语音听写工具，无需替换系统键盘，集成 5 大端侧语音模型（Cohere 2 Nano、TinyASR 35MB 原生真流式、X-ASR、SenseVoice、Qwen3-ASR）、GTCRN 神经降噪、本地 CAM++ 声纹锁与可选云端 AI 润色。">
 
@@ -32,7 +32,7 @@
 
 <meta name="twitter:card" content="summary">
 
-<meta name="twitter:title" content="VoiceMore：开源安卓端侧悬浮球语音输入工具（离线多引擎、本地声纹锁、零剪贴板直写） | vickFunWorld">
+<meta name="twitter:title" content="VoiceMore：安卓端侧悬浮球语音输入工具（离线多引擎、本地声纹锁、零剪贴板直写） | vickFunWorld">
 
 <meta name="twitter:description" content="VoiceMore 是一款离线优先的 Android 悬浮球语音听写工具，无需替换系统键盘，集成 5 大端侧语音模型（Cohere 2 Nano、TinyASR 35MB 原生真流式、X-ASR、SenseVoice、Qwen3-ASR）、GTCRN 神经降噪、本地 CAM++ 声纹锁与可选云端 AI 润色。">
 
@@ -166,8 +166,8 @@
                     </span>    
                 
                     <span class="post-tag">
-                        <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
-                            开源工具
+                        <a href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/">
+                            效率工具
                         </a>
                     </span>    
                            
@@ -176,7 +176,7 @@
         <div class="post-title">
             
             
-                VoiceMore：开源安卓端侧悬浮球语音输入工具（离线多引擎、本地声纹锁、零剪贴板直写）
+                VoiceMore：安卓端侧悬浮球语音输入工具（离线多引擎、本地声纹锁、零剪贴板直写）
             
             
         </div>
@@ -192,10 +192,23 @@
 </div>
     <div class="post-content">
     <p>日常在手机上用语音输入时，传统方案往往有几个让人难受的痛点：要么必须<strong>替换整个系统输入法</strong>，放弃自己顺手的键盘；要么完全依赖云端，弱网延迟高、隐私不可控；要么在嘈杂环境或旁边放电视时把别人的声音全录进去；还有的悬浮工具每次输入都会疯狂往剪贴板里写字，系统不停弹“已复制到剪贴板”。</p>
-<p>为此，我做了一款面向日常高频使用的开源 Android 端侧语音输入工具 —— <strong><a href="/project/voicemore/">VoiceMore</a></strong>（GitHub：<a href="https://github.com/vickwv/VoiceMore">vickwv&#x2F;VoiceMore</a>）。</p>
+<p>为此，我做了一款面向日常高频使用的 Android 端侧语音输入工具 —— <strong><a href="/project/voicemore/">VoiceMore</a></strong>。</p>
 <p>它的定位很简单：<strong>不接管键盘、离线秒出字、只听你自己的声音、说出来就能直接发。</strong></p>
+<div style="display:flex;gap:10px;overflow-x:auto;padding:8px 0 14px;align-items:flex-start;">
+  <img src="/project/voicemore/screenshots/dictate.png" alt="VoiceMore 试说与悬浮声学圆盘" style="width:190px;flex:0 0 auto;border-radius:14px;border:1px solid #e5e5e5;" />
+  <img src="/project/voicemore/screenshots/models.png" alt="5 大端侧离线模型与侧边收起拉条" style="width:190px;flex:0 0 auto;border-radius:14px;border:1px solid #e5e5e5;" />
+  <img src="/project/voicemore/screenshots/settings-orb.png" alt="外观语言与悬浮球 4 种触发方式" style="width:190px;flex:0 0 auto;border-radius:14px;border:1px solid #e5e5e5;" />
+  <img src="/project/voicemore/screenshots/settings-voiceprint.png" alt="智能停顿、环境降噪与声纹锁定" style="width:190px;flex:0 0 auto;border-radius:14px;border:1px solid #e5e5e5;" />
+  <img src="/project/voicemore/screenshots/settings-cleanup.png" alt="文本清理与云端 AI 润色设置" style="width:190px;flex:0 0 auto;border-radius:14px;border:1px solid #e5e5e5;" />
+</div>
+
 <hr>
 <h2 id="一、核心设计：不换键盘的悬浮声学圆盘"><a href="#一、核心设计：不换键盘的悬浮声学圆盘" class="headerlink" title="一、核心设计：不换键盘的悬浮声学圆盘"></a>一、核心设计：不换键盘的悬浮声学圆盘</h2><p>VoiceMore 采用 <strong>Nothing OS 极简硬件美学</strong>，界面只有干净的黑白灰与克制的标志性红点，悬浮球是一枚低存在感的黑曜石声学圆盘，直接叠加在微信、飞书、浏览器、备忘录等任意 App 上方，保留你习惯的微信输入法、Gboard 或搜狗键盘。</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin:12px 0;">
+  <img src="/project/voicemore/screenshots/dictate.png" alt="悬浮声学圆盘与试说主页" style="width:240px;max-width:46%;border-radius:16px;border:1px solid #e5e5e5;" />
+  <img src="/project/voicemore/screenshots/settings-orb.png" alt="悬浮球 4 种手势与侧边三点隐藏条" style="width:240px;max-width:46%;border-radius:16px;border:1px solid #e5e5e5;" />
+</div>
+
 <ul>
 <li><strong>4 种触发手势自由切换</strong>：<ul>
 <li><strong>自动上屏（默认）</strong>：点一下开始说，停顿后通过语义判停自动写入；</li>
@@ -204,7 +217,7 @@
 <li><strong>点按开关</strong>：点一下开始、再点一下结束。</li>
 </ul>
 </li>
-<li><strong>侧边隐藏 + 自动暂停识别</strong>：把悬浮球往左&#x2F;右屏幕边缘一拖，就会收进侧边变成一条极窄的「白·红·白」三点拉条，几乎零遮挡；<strong>收进侧边会自动立刻暂停正在进行的语音识别</strong>，向内一拉或轻点即可弹回（且做了系统侧滑返回防冲突）。</li>
+<li><strong>侧边隐藏 + 自动暂停识别</strong>：把悬浮球往左&#x2F;右屏幕边缘一拖，就会收进侧边变成一条极窄的「白·红·白」三点拉条（见右上图右侧边缘），几乎零遮挡；<strong>收进侧边会自动立刻暂停正在进行的语音识别</strong>，向内一拉或轻点即可弹回（且做了系统侧滑返回防冲突）。</li>
 <li><strong>零剪贴板直写</strong>：全程通过无障碍 <code>ACTION_SET_TEXT</code> 直接向输入框写入文本，<strong>绝不触碰系统剪贴板</strong>，彻底告别 Android 13+ 烦人的“已复制到剪贴板”系统弹窗。</li>
 <li><strong>贴合微信等聊天场景的细节</strong>：<ul>
 <li><strong>自动唤醒未聚焦输入框</strong>：刚点进微信聊天（显示“可按住 转文字”未弹键盘时）点悬浮球会自动激活输入框；</li>
@@ -214,7 +227,11 @@
 </li>
 </ul>
 <hr>
-<h2 id="二、5-大端侧离线模型按需下载（支持原生真流式与热词）"><a href="#二、5-大端侧离线模型按需下载（支持原生真流式与热词）" class="headerlink" title="二、5 大端侧离线模型按需下载（支持原生真流式与热词）"></a>二、5 大端侧离线模型按需下载（支持原生真流式与热词）</h2><p>所有核心语音识别都在手机本地 <code>arm64-v8a</code> CPU 上离线运行，音频无需上传任何服务器。模型列表精简为定位完全不重叠的 <strong>5 款主力引擎</strong>，并在列表中直接标明「支持热词」「原生真流式」等特性：</p>
+<h2 id="二、5-大端侧离线模型按需下载（支持原生真流式与热词）"><a href="#二、5-大端侧离线模型按需下载（支持原生真流式与热词）" class="headerlink" title="二、5 大端侧离线模型按需下载（支持原生真流式与热词）"></a>二、5 大端侧离线模型按需下载（支持原生真流式与热词）</h2><p>所有核心语音识别都在手机本地 64 位 ARM（<code>arm64-v8a</code>，全面兼容高通骁龙、联发科天玑、麒麟、猎户座、Google Tensor 等主流安卓机型）离线运行，音频无需上传任何服务器。模型列表精简为定位完全不重叠的 <strong>5 款主力引擎</strong>，并用 Nothing 五点进度直观标注速度、精度与「支持热词」「原生真流式」等特性：</p>
+<div style="margin:12px 0;">
+  <img src="/project/voicemore/screenshots/models.png" alt="VoiceMore 5 大端侧模型列表" style="width:280px;max-width:85%;border-radius:16px;border:1px solid #e5e5e5;" />
+</div>
+
 <table>
 <thead>
 <tr>
@@ -264,10 +281,15 @@
 <p>内置 <strong>Silero VAD</strong> 与 <strong>Smart Turn v3.2 语义判停模型</strong>，区分“还在思考的句中停顿”和“已经说完”，不易把长句从中间生硬截断。</p>
 <hr>
 <h2 id="三、声学前端与本地声纹锁：人多嘈杂也能只听你的声音"><a href="#三、声学前端与本地声纹锁：人多嘈杂也能只听你的声音" class="headerlink" title="三、声学前端与本地声纹锁：人多嘈杂也能只听你的声音"></a>三、声学前端与本地声纹锁：人多嘈杂也能只听你的声音</h2><p>针对地铁、街头走路、旁边放电视或音乐等复杂声学环境，VoiceMore 做了一套分层抗噪链路：</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin:12px 0;">
+  <img src="/project/voicemore/screenshots/settings-voiceprint.png" alt="智能停顿、环境降噪与本地声纹锁" style="width:240px;max-width:46%;border-radius:16px;border:1px solid #e5e5e5;" />
+  <img src="/project/voicemore/screenshots/settings-cleanup.png" alt="本地文本清理与云端 AI 润色" style="width:240px;max-width:46%;border-radius:16px;border:1px solid #e5e5e5;" />
+</div>
+
 <ol>
 <li><strong>高通 + 连续 SoftAgc + 延迟对齐限幅 GTCRN 降噪</strong>：<ul>
 <li><code>100 Hz</code> 高通滤波去掉走路脚步声与低频风噪；</li>
-<li>连续 <code>SoftAgc</code> 在降噪前平滑补齐轻声电平，避免 100 ms 阶跃切碎快语速音节；</li>
+<li>连续 <code>SoftAgc</code> 在降噪前平滑补齐轻声电平，避免快语速音节被切碎；</li>
 <li>集成 523 KB 实时流式 <strong>GTCRN</strong> 神经降噪模型，并采用精确对齐 STFT 帧延迟的湿干限幅（智能模式 6 dB 上限 &#x2F; 强力模式 12 dB 上限），压低环境噪音的同时保留快语速轻辅音清晰度。</li>
 </ul>
 </li>
@@ -292,13 +314,11 @@
 <li>支持 <strong>按应用自动适配语气</strong>（微信自然口语、飞书&#x2F;邮件职场专业、终端技术风格，或完全自定义提示词）与 <strong>选中文本语音改写（Speak-to-Edit）</strong>。</li>
 </ul>
 <hr>
-<h2 id="五、开源地址与项目主页"><a href="#五、开源地址与项目主页" class="headerlink" title="五、开源地址与项目主页"></a>五、开源地址与项目主页</h2><p>VoiceMore 采用 <strong>Apache-2.0</strong> 协议开源，支持 <strong>简体中文 &#x2F; English &#x2F; 跟随系统</strong> 实时 0 ms 切换与 <strong>浅色 &#x2F; OLED 纯黑 &#x2F; 跟随系统</strong> 主题：</p>
+<h2 id="五、下载与项目主页"><a href="#五、下载与项目主页" class="headerlink" title="五、下载与项目主页"></a>五、下载与项目主页</h2><p>VoiceMore 支持 <strong>简体中文 &#x2F; English &#x2F; 跟随系统</strong> 实时 0 ms 切换与 <strong>浅色 &#x2F; OLED 纯黑 &#x2F; 跟随系统</strong> 主题：</p>
 <ul>
-<li><strong>VoiceMore 官网介绍页</strong>：<a href="/project/voicemore/">https://vickwv.github.io/project/voicemore/</a></li>
-<li><strong>GitHub 源码仓库</strong>：<a href="https://github.com/vickwv/VoiceMore">https://github.com/vickwv/VoiceMore</a></li>
-<li><strong>项目总览</strong>：<a href="/project/">全部开源项目</a></li>
+<li><strong>VoiceMore 官网介绍与下载页</strong>：<a href="/project/voicemore/">https://vickwv.github.io/project/voicemore/</a></li>
+<li><strong>项目总览</strong>：<a href="/project/">全部项目</a></li>
 </ul>
-<p>欢迎 Star、提 Issue 或直接下载源码自行编译体验！</p>
 
 </div> 
 
